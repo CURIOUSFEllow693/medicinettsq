@@ -339,7 +339,6 @@ boot();
   items.forEach((el,idx)=>{
    el.classList.add('exp-item');
    if(s.elimExp.includes(idx))el.classList.add('exp-eliminated');
-   el.title='Right-click to cross out / restore';
    el.addEventListener('contextmenu',e=>{
     e.preventDefault();
     e.stopPropagation();
@@ -377,7 +376,6 @@ boot();
    if(locked&&s.selected===idx&&idx!==q.answerIndex)row.classList.add('wrong');
    if(isElim&&!locked)row.classList.add('eliminated');
    row.dataset.choiceIndex=String(idx);
-   row.title=locked?'':'Right-click to eliminate / restore distractor';
    row.addEventListener('contextmenu',e=>{e.preventDefault();toggleElim(idx);});
    row.addEventListener('keydown',e=>{if(!locked&&e.key.toLowerCase()==='s'){e.preventDefault();e.stopPropagation();toggleElim(idx);}});
 
