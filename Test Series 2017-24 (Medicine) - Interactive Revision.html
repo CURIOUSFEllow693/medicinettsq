@@ -288,6 +288,101 @@ boot();
   syncNavBtn();
  }
 
+ // Distractor eliminator (right-click option or click S strike button) + neutral dark option-row styling
+ const elimStyle=document.createElement('style');
+ elimStyle.textContent=`
+  .option-row{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0;background:transparent;border:1px solid #292929;border-radius:10px;padding:8px 10px;transition:border-color .15s,background .15s,opacity .15s}
+  .option-row:hover{background:#171717;border-color:#3f3f46}
+  .option-row.selected{border-color:#71717a;background:#171717}
+  .option-row.correct{background:#10331e;border-color:#22c55e}
+  .option-row.wrong{background:#351719;border-color:#ef4444}
+  .option-row.eliminated{background:#0b0b0b;border-color:#1f1f22;opacity:.5}
+  .option-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:2px;text-align:left;color:#f4f4f5;cursor:pointer;font:inherit}
+  .option-main:disabled{cursor:default;opacity:1}
+  .opt-letter{flex:0 0 auto;width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;background:#1a1a1a;color:#e4e4e7;border:1px solid #333}
+  .option-row.selected .opt-letter{background:#f4f4f5;border-color:#f4f4f5;color:#111}
+  .option-row.correct .opt-letter{background:#16a34a;border-color:#22c55e;color:#fff}
+  .option-row.wrong .opt-letter{background:#dc2626;border-color:#ef4444;color:#fff}
+  .opt-text{flex:1;min-width:0;line-height:1.45}
+  .option-row.eliminated .opt-text{text-decoration:line-through;text-decoration-thickness:1.6px;color:#888}
+  .strike-btn{flex:0 0 auto;width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;color:#71717a;font-size:.78rem;font-weight:750;cursor:pointer;transition:all .14s}
+  .strike-btn:hover:not(:disabled){background:#222;border-color:#444;color:#f4f4f5}
+  .option-row.eliminated .strike-btn{background:#262626;border-color:#52525b;color:#f4f4f5}
+  .strike-btn:disabled{cursor:default;opacity:.45}
+ `;
+ document.head.appendChild(elimStyle);
+
+ const qCard=document.getElementById('question-card');
+ function enhanceOptions(){
+  if(!qCard||typeof active==='undefined'||!active||typeof currentQuestion!=='function')return;
+  const rawBtns=Array.from(qCard.querySelectorAll('button.option'));
+  if(!rawBtns.length)return;
+  const q=currentQuestion(),s=qstate(q);
+  if(!Array.isArray(s.eliminated))s.eliminated=[];
+  const locked=!!(s.solved||s.revealed);
+  function toggleElim(idx){
+   if(s.solved||s.revealed)return;
+   const pos=s.eliminated.indexOf(idx);
+   if(pos>=0)s.eliminated.splice(pos,1);
+   else{s.eliminated.push(idx);if(s.selected===idx)s.selected=null;}
+   save();
+   renderQuestion();
+  }
+  rawBtns.forEach((btn,idx)=>{
+   if(btn.closest('.option-row'))return;
+   const isElim=s.eliminated.includes(idx);
+   const row=document.createElement('div');
+   row.className='option-row';
+   if(s.selected===idx)row.classList.add('selected');
+   if(locked&&idx===q.answerIndex)row.classList.add('correct');
+   if(locked&&s.selected===idx&&idx!==q.answerIndex)row.classList.add('wrong');
+   if(isElim&&!locked)row.classList.add('eliminated');
+   row.dataset.choiceIndex=String(idx);
+   row.addEventListener('contextmenu',e=>{e.preventDefault();toggleElim(idx);});
+   row.addEventListener('keydown',e=>{if(!locked&&e.key.toLowerCase()==='s'){e.preventDefault();e.stopPropagation();toggleElim(idx);}});
+
+   btn.classList.remove('selected','correct','wrong');
+   btn.classList.add('option-main');
+   const letterEl=btn.querySelector('.letter');
+   if(letterEl){
+    letterEl.classList.remove('letter');
+    letterEl.classList.add('opt-letter');
+    letterEl.textContent=letterEl.textContent.replace(/\.$/,'');
+   }
+   const textEl=btn.children[1];
+   if(textEl)textEl.classList.add('opt-text');
+
+   btn.addEventListener('click',e=>{
+    if(!locked&&s.eliminated.includes(idx)){
+     e.stopImmediatePropagation();
+     e.preventDefault();
+    }
+   },true);
+
+   const strike=document.createElement('button');
+   strike.type='button';
+   strike.className='strike-btn';
+   strike.disabled=locked;
+   strike.title=isElim?'Restore option (right-click or S)':'Eliminate distractor (right-click or S)';
+   strike.setAttribute('aria-pressed',String(isElim));
+   strike.innerHTML='<s>S</s>';
+   strike.addEventListener('click',e=>{e.stopPropagation();toggleElim(idx);});
+
+   btn.parentNode.insertBefore(row,btn);
+   row.appendChild(btn);
+   row.appendChild(strike);
+  });
+ }
+ if(qCard){
+  let enhancing=false;
+  new MutationObserver(()=>{
+   if(enhancing)return;
+   enhancing=true;
+   try{enhanceOptions();}finally{enhancing=false;}
+  }).observe(qCard,{childList:true});
+  enhanceOptions();
+ }
+
  window.addEventListener('storage',e=>{if(e.key===TRACK_KEY||e.key===THEME_KEY)styleCards();});
 })();
 </script></body></html>
