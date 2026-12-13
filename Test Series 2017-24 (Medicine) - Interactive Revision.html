@@ -288,7 +288,7 @@ boot();
   syncNavBtn();
  }
 
- // Distractor eliminator (right-click option or click S strike button) + neutral dark option-row styling
+ // Distractor eliminator (right-click option or explanation point) + neutral dark option-row styling
  const elimStyle=document.createElement('style');
  elimStyle.textContent=`
   .option-row{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0;background:transparent;border:1px solid #292929;border-radius:10px;padding:8px 10px;transition:border-color .15s,background .15s,opacity .15s}
@@ -305,19 +305,58 @@ boot();
   .option-row.wrong .opt-letter{background:#dc2626;border-color:#ef4444;color:#fff}
   .opt-text{flex:1;min-width:0;line-height:1.45}
   .option-row.eliminated .opt-text{text-decoration:line-through;text-decoration-thickness:1.6px;color:#888}
-  .strike-btn{flex:0 0 auto;width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;color:#71717a;font-size:.78rem;font-weight:750;cursor:pointer;transition:all .14s}
-  .strike-btn:hover:not(:disabled){background:#222;border-color:#444;color:#f4f4f5}
-  .option-row.eliminated .strike-btn{background:#262626;border-color:#52525b;color:#f4f4f5}
-  .strike-btn:disabled{cursor:default;opacity:.45}
+  .exp-item{border-radius:6px;transition:opacity .15s,background .15s}
+  .exp-item:hover{background:rgba(255,255,255,.04)}
+  .exp-item.exp-eliminated{opacity:.42;text-decoration:line-through;text-decoration-thickness:1.5px;color:#71717a}
+  .exp-item.exp-eliminated *{text-decoration:line-through;text-decoration-thickness:1.5px}
  `;
  document.head.appendChild(elimStyle);
 
  const qCard=document.getElementById('question-card');
+ function enhanceExplanation(q,s){
+  const expBox=qCard.querySelector('.explanation');
+  if(!expBox||expBox.dataset.elimBound)return;
+  expBox.dataset.elimBound='1';
+  if(!Array.isArray(s.elimExp))s.elimExp=[];
+
+  // If explanation uses a flat <div> with <br> (PDF-extracted banks), split at double <br> or Option/Statement/References boundaries
+  const bodyDiv=expBox.children[1];
+  if(bodyDiv&&!bodyDiv.querySelector('p,li,tr')){
+   const innerDiv=bodyDiv.querySelector('div')||bodyDiv;
+   const rawHtml=innerDiv.innerHTML;
+   const parts=rawHtml.split(/(?:<br\s*\/?>\s*){2,}|(?=(?:<br\s*\/?>\s*)?(?:Other\s+options\s*:|Option\s+[A-D]\s*:|Statement\s+\d+\s*:|References\s*:))/i)
+    .map(p=>p.replace(/^(?:<br\s*\/?>\s*)+|(?:<br\s*\/?>\s*)+$/gi,''))
+    .filter(p=>p.replace(/<[^>]+>/g,'').trim().length>0);
+   if(parts.length>1){
+    innerDiv.innerHTML=parts.map(p=>`<div class="exp-block" style="margin:.45em 0">${p}</div>`).join('');
+   }
+  }
+
+  let items=Array.from(expBox.querySelectorAll('.exp-block, p, li, tr'));
+  if(!items.length&&bodyDiv){
+   items=[bodyDiv];
+  }
+  items.forEach((el,idx)=>{
+   el.classList.add('exp-item');
+   if(s.elimExp.includes(idx))el.classList.add('exp-eliminated');
+   el.title='Right-click to cross out / restore';
+   el.addEventListener('contextmenu',e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    const pos=s.elimExp.indexOf(idx);
+    if(pos>=0){s.elimExp.splice(pos,1);el.classList.remove('exp-eliminated');}
+    else{s.elimExp.push(idx);el.classList.add('exp-eliminated');}
+    save();
+   });
+  });
+ }
+
  function enhanceOptions(){
   if(!qCard||typeof active==='undefined'||!active||typeof currentQuestion!=='function')return;
+  const q=currentQuestion(),s=qstate(q);
+  enhanceExplanation(q,s);
   const rawBtns=Array.from(qCard.querySelectorAll('button.option'));
   if(!rawBtns.length)return;
-  const q=currentQuestion(),s=qstate(q);
   if(!Array.isArray(s.eliminated))s.eliminated=[];
   const locked=!!(s.solved||s.revealed);
   function toggleElim(idx){
@@ -338,6 +377,7 @@ boot();
    if(locked&&s.selected===idx&&idx!==q.answerIndex)row.classList.add('wrong');
    if(isElim&&!locked)row.classList.add('eliminated');
    row.dataset.choiceIndex=String(idx);
+   row.title=locked?'':'Right-click to eliminate / restore distractor';
    row.addEventListener('contextmenu',e=>{e.preventDefault();toggleElim(idx);});
    row.addEventListener('keydown',e=>{if(!locked&&e.key.toLowerCase()==='s'){e.preventDefault();e.stopPropagation();toggleElim(idx);}});
 
@@ -359,18 +399,8 @@ boot();
     }
    },true);
 
-   const strike=document.createElement('button');
-   strike.type='button';
-   strike.className='strike-btn';
-   strike.disabled=locked;
-   strike.title=isElim?'Restore option (right-click or S)':'Eliminate distractor (right-click or S)';
-   strike.setAttribute('aria-pressed',String(isElim));
-   strike.innerHTML='<s>S</s>';
-   strike.addEventListener('click',e=>{e.stopPropagation();toggleElim(idx);});
-
    btn.parentNode.insertBefore(row,btn);
    row.appendChild(btn);
-   row.appendChild(strike);
   });
  }
  if(qCard){
