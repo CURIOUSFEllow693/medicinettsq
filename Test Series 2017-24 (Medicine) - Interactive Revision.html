@@ -161,4 +161,98 @@ window.quizMode='study';
  document.addEventListener('keydown',e=>{if(!active||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&position<order.length-1){position++;renderQuestion()}else if(e.key==='ArrowLeft'&&position>0){position--;renderQuestion()}else if(e.key.toLowerCase()==='f'){const s=qstate(currentQuestion());s.review=!s.review;save();renderQuestion()}else if(/^[1-4a-d]$/i.test(e.key)){const i=/^[1-4]$/.test(e.key)?Number(e.key)-1:e.key.toLowerCase().charCodeAt(0)-97;const buttons=$('question-card').querySelectorAll('.option');if(buttons[i]&&!buttons[i].disabled)buttons[i].click()}});
 })();
 boot();
+</script><script id="open-tracker">
+(function(){
+ 'use strict';
+ const TRACK_KEY='medicine-open-tracker-v1';
+ const THEME_KEY='medicine-open-theme-v1';
+ const PRESET={op0:45,c1:'#1d4ed8',a1:22,c2:'#6d28d9',a2:45,c3a:'#0f766e',c3b:'#1d4ed8',a3:78};
+ const FILE=decodeURIComponent((location.pathname.split('/').pop()||document.title+'.html'));
+ function loadT(){try{const r=JSON.parse(localStorage.getItem(TRACK_KEY)||'{}')||{};return{topics:r.topics||{},questions:r.questions||{},lastOpened:r.lastOpened||{}};}catch(e){return{topics:{},questions:{},lastOpened:{}};}}
+ function saveT(t){try{localStorage.setItem(TRACK_KEY,JSON.stringify(t));}catch(e){}}
+ function loadTh(){try{return Object.assign({},PRESET,JSON.parse(localStorage.getItem(THEME_KEY)||'{}')||{});}catch(e){return Object.assign({},PRESET);}}
+ function hexRgba(hex,a){const h=String(hex||'#1d4ed8').replace('#','');const n=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${(a/100).toFixed(2)})`;}
+ function normId(id){return String(id||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
+ function resolveSecId(raw){const secs=DATA.sections||[];const m=secs.find(s=>s.id===raw)||secs.find(s=>normId(s.id)===normId(raw));return m?m.id:raw;}
+ function bump(kind,id){
+  if(!id)return;
+  const t=loadT();
+  const key=FILE+(kind==='topic'?'#topic=':'#q=')+id;
+  const bucket=kind==='topic'?t.topics:t.questions;
+  bucket[key]=Number(bucket[key]||0)+1;
+  t.lastOpened[key]=Date.now();
+  saveT(t);
+ }
+ let lastHashHandled='';
+ function trackHash(){
+  const raw=location.hash.slice(1);
+  if(!raw||raw===lastHashHandled)return;
+  const p=new URLSearchParams(raw);
+  const q=p.get('q'),top=p.get('topic');
+  if(q){lastHashHandled=raw;bump('q',q);}
+  else if(top){lastHashHandled=raw;bump('topic',resolveSecId(top));}
+ }
+ trackHash();
+ window.addEventListener('hashchange',trackHash);
+
+ // Track manual clicks on dashboard Start/Continue cards
+ const grid=document.getElementById('topic-grid');
+ if(grid){
+  grid.addEventListener('click',e=>{
+   const btn=e.target.closest('button');
+   const card=e.target.closest('.topic-card');
+   if(!btn||!card)return;
+   const title=card.querySelector('h3')?.textContent||'';
+   const sec=(DATA.sections||[]).find(s=>s.title===title);
+   if(sec)bump('topic',sec.id);
+  });
+ }
+
+ // Apply open-count transparency & color depth to dashboard topic cards
+ function styleCards(){
+  if(!grid)return;
+  const t=loadT(),th=loadTh();
+  for(const card of grid.querySelectorAll('.topic-card')){
+   const title=card.querySelector('h3')?.textContent||'';
+   const sec=(DATA.sections||[]).find(s=>s.title===title);
+   if(!sec)continue;
+   const count=Number(t.topics[FILE+'#topic='+sec.id]||0);
+   if(count<=0){
+    card.style.opacity=(th.op0/100).toFixed(2);
+    card.style.background='#080808';
+    card.style.borderColor='#292929';
+    card.style.boxShadow='none';
+   }else if(count===1){
+    card.style.opacity='0.93';
+    card.style.background=hexRgba(th.c1,th.a1);
+    card.style.borderColor=hexRgba(th.c1,Math.min(100,th.a1+45));
+    card.style.boxShadow='none';
+   }else if(count===2){
+    card.style.opacity='1';
+    card.style.background=hexRgba(th.c2,th.a2);
+    card.style.borderColor=hexRgba(th.c2,Math.min(100,th.a2+45));
+    card.style.boxShadow=`0 0 0 1px ${hexRgba(th.c2,35)}`;
+   }else{
+    card.style.opacity='1';
+    card.style.background=`linear-gradient(135deg, ${hexRgba(th.c3a,th.a3)}, ${hexRgba(th.c3b,th.a3)})`;
+    card.style.borderColor=hexRgba(th.c3b,95);
+    card.style.boxShadow=`0 4px 14px ${hexRgba(th.c3a,35)}`;
+   }
+   let badge=card.querySelector('.open-count-pill');
+   if(!badge){
+    badge=document.createElement('span');
+    badge.className='open-count-pill';
+    badge.style.cssText='font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.4);color:#fff';
+    const bottom=card.querySelector('.card-bottom');
+    if(bottom)bottom.insertBefore(badge,bottom.lastElementChild);
+   }
+   badge.textContent=`Opened ×${count}`;
+  }
+ }
+ if(grid){
+  new MutationObserver(styleCards).observe(grid,{childList:true});
+  styleCards();
+ }
+ window.addEventListener('storage',e=>{if(e.key===TRACK_KEY||e.key===THEME_KEY)styleCards();});
+})();
 </script></body></html>
