@@ -1,0 +1,8 @@
+Medicine Test Series 2017-24 Archive - Upload Instructions
+=========================================================
+
+1. In GitHub Desktop, publish this repository as PUBLIC under https://github.com/CURIOUSFellow693
+   with name: medicine-prep-xi-tts-archive
+2. Enable GitHub Pages: Settings -> Pages -> Deploy from a branch -> main / (root) -> Save.
+3. Published URL:
+   https://curiousfellow693.github.io/medicine-prep-xi-tts-archive/
