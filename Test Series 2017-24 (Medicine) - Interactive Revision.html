@@ -253,6 +253,35 @@ boot();
   new MutationObserver(styleCards).observe(grid,{childList:true});
   styleCards();
  }
+ // Minimize the top question-number navigator panel by default and keep it compact when expanded
+ const navStyle=document.createElement('style');
+ navStyle.textContent='.question-nav.top{position:static!important;max-height:220px;overflow-y:auto;box-shadow:none!important}.question-nav.top.nav-collapsed{display:none!important}';
+ document.head.appendChild(navStyle);
+ const navTop=document.querySelector('.question-nav.top');
+ const topActions=document.querySelector('.question-actions-top');
+ if(navTop&&topActions){
+  let navOpen=false;
+  navTop.classList.add('nav-collapsed');
+  const toggleBtn=document.createElement('button');
+  toggleBtn.type='button';
+  toggleBtn.id='toggle-nav-panel';
+  toggleBtn.className='action';
+  function syncNavBtn(){
+   const total=navTop.children.length;
+   const curBtn=navTop.querySelector('button.current');
+   const cur=curBtn?curBtn.textContent:'';
+   toggleBtn.textContent=(navOpen?'Hide panel ▴':'Questions panel ▾')+(total?(cur?` (${cur}/${total})`:` (${total})`):'');
+  }
+  toggleBtn.addEventListener('click',()=>{
+   navOpen=!navOpen;
+   navTop.classList.toggle('nav-collapsed',!navOpen);
+   syncNavBtn();
+  });
+  topActions.appendChild(toggleBtn);
+  new MutationObserver(syncNavBtn).observe(navTop,{childList:true});
+  syncNavBtn();
+ }
+
  window.addEventListener('storage',e=>{if(e.key===TRACK_KEY||e.key===THEME_KEY)styleCards();});
 })();
 </script></body></html>
