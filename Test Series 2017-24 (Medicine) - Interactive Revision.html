@@ -297,8 +297,8 @@ boot();
   .option-row.correct{background:#10331e;border-color:#22c55e}
   .option-row.wrong{background:#351719;border-color:#ef4444}
   .option-row.eliminated{background:#0b0b0b;border-color:#1f1f22;opacity:.5}
-  .option-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:2px;text-align:left;color:#f4f4f5;cursor:pointer;font:inherit}
-  .option-main:disabled{cursor:default;opacity:1}
+  .option-row .option.option-main,.option-row .option.option-main:hover{flex:1;min-width:0;width:auto;display:flex;align-items:center;gap:12px;background:transparent!important;border:0!important;margin:0!important;padding:2px!important;border-radius:0!important;text-align:left;color:#f4f4f5;cursor:pointer;font:inherit}
+  .option-row .option.option-main:disabled{cursor:default;opacity:1}
   .opt-letter{flex:0 0 auto;width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;background:#1a1a1a;color:#e4e4e7;border:1px solid #333}
   .option-row.selected .opt-letter{background:#f4f4f5;border-color:#f4f4f5;color:#111}
   .option-row.correct .opt-letter{background:#16a34a;border-color:#22c55e;color:#fff}
