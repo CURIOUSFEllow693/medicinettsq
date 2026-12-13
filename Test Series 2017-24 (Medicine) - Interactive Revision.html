@@ -253,21 +253,27 @@ boot();
   new MutationObserver(styleCards).observe(grid,{childList:true});
   styleCards();
  }
- // Minimize the top question-number navigator panel by default and keep it compact when expanded
+ // Minimize the top question-number navigator panel when a topic has >20 questions
  const navStyle=document.createElement('style');
  navStyle.textContent='.question-nav.top{position:static!important;max-height:220px;overflow-y:auto;box-shadow:none!important}.question-nav.top.nav-collapsed{display:none!important}';
  document.head.appendChild(navStyle);
  const navTop=document.querySelector('.question-nav.top');
  const topActions=document.querySelector('.question-actions-top');
  if(navTop&&topActions){
-  let navOpen=false;
-  navTop.classList.add('nav-collapsed');
+  let navOpen=true;
+  let lastScope='';
   const toggleBtn=document.createElement('button');
   toggleBtn.type='button';
   toggleBtn.id='toggle-nav-panel';
   toggleBtn.className='action';
   function syncNavBtn(){
    const total=navTop.children.length;
+   const scope=(typeof active!=='undefined'&&active?active.id:'')+':'+total;
+   if(total>0&&scope!==lastScope){
+    lastScope=scope;
+    navOpen=total<=20;
+   }
+   navTop.classList.toggle('nav-collapsed',!navOpen);
    const curBtn=navTop.querySelector('button.current');
    const cur=curBtn?curBtn.textContent:'';
    toggleBtn.textContent=(navOpen?'Hide panel ▴':'Questions panel ▾')+(total?(cur?` (${cur}/${total})`:` (${total})`):'');
