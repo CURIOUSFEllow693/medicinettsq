@@ -411,6 +411,20 @@ boot();
   enhanceOptions();
  }
 
+ // Spacebar advances to the next question when a topic is open (capture phase prevents scrolling or re-clicking focused buttons)
+ const hintEl=document.querySelector('#quiz-tools .hint');
+ if(hintEl&&hintEl.textContent.includes('←/→ move'))hintEl.textContent=hintEl.textContent.replace('←/→ move','←/→/Space move');
+ document.addEventListener('keydown',e=>{
+  if(e.code!=='Space'&&e.key!==' ')return;
+  if(typeof active==='undefined'||!active||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const tag=document.activeElement?document.activeElement.tagName:'';
+  if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+  e.preventDefault();
+  e.stopPropagation();
+  const nextBtn=document.getElementById('next-top');
+  if(nextBtn&&!nextBtn.disabled)nextBtn.click();
+ },true);
+
  window.addEventListener('storage',e=>{if(e.key===TRACK_KEY||e.key===THEME_KEY)styleCards();});
 })();
 </script></body></html>
