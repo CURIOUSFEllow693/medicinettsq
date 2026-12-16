@@ -346,14 +346,44 @@ boot();
     if(pos>=0){s.elimExp.splice(pos,1);el.classList.remove('exp-eliminated');}
     else{s.elimExp.push(idx);el.classList.add('exp-eliminated');}
     save();
+    if(typeof syncResetBtn==='function')syncResetBtn();
    });
   });
+ }
+
+ // Reset single question button & state sync
+ let syncResetBtn=null;
+ if(topActions){
+  const resetQBtn=document.createElement('button');
+  resetQBtn.type='button';
+  resetQBtn.id='reset-question-top';
+  resetQBtn.className='action';
+  resetQBtn.textContent='Reset question';
+  resetQBtn.title='Reset this question so you can solve it again (Shortcut: R)';
+  const isQuestionDirty=s=>!!(s&&(s.selected!==null||s.attempts>0||s.solved||s.revealed||s.review||(s.eliminated&&s.eliminated.length)||(s.elimExp&&s.elimExp.length)));
+  syncResetBtn=function(){
+   if(typeof active==='undefined'||!active||typeof currentQuestion!=='function'){resetQBtn.disabled=true;return;}
+   const q=currentQuestion();
+   resetQBtn.disabled=!q||!isQuestionDirty(state[q.id]);
+  };
+  resetQBtn.addEventListener('click',()=>{
+   if(typeof active==='undefined'||!active||typeof currentQuestion!=='function')return;
+   const q=currentQuestion();
+   if(!q)return;
+   delete state[q.id];
+   save();
+   renderQuestion();
+  });
+  const navBtn=document.getElementById('toggle-nav-panel');
+  if(navBtn)topActions.insertBefore(resetQBtn,navBtn);
+  else topActions.appendChild(resetQBtn);
  }
 
  function enhanceOptions(){
   if(!qCard||typeof active==='undefined'||!active||typeof currentQuestion!=='function')return;
   const q=currentQuestion(),s=qstate(q);
   enhanceExplanation(q,s);
+  if(typeof syncResetBtn==='function')syncResetBtn();
   const rawBtns=Array.from(qCard.querySelectorAll('button.option'));
   if(!rawBtns.length)return;
   if(!Array.isArray(s.eliminated))s.eliminated=[];
@@ -422,18 +452,22 @@ boot();
   if(window.scrollY>topY+4)window.scrollTo(0,topY);
  };
 
- // Spacebar advances to the next question when a topic is open (capture phase prevents scrolling or re-clicking focused buttons)
+ // Spacebar advances to the next question; R resets the current question (capture phase prevents scrolling or re-clicking focused buttons)
  const hintEl=document.querySelector('#quiz-tools .hint');
- if(hintEl&&hintEl.textContent.includes('←/→ move'))hintEl.textContent=hintEl.textContent.replace('←/→ move','←/→/Space move');
+ if(hintEl&&hintEl.textContent.includes('←/→ move'))hintEl.textContent=hintEl.textContent.replace('←/→ move','←/→/Space move')+' · R reset';
  document.addEventListener('keydown',e=>{
-  if(e.code!=='Space'&&e.key!==' ')return;
   if(typeof active==='undefined'||!active||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   const tag=document.activeElement?document.activeElement.tagName:'';
   if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
-  e.preventDefault();
-  e.stopPropagation();
-  const nextBtn=document.getElementById('next-top');
-  if(nextBtn&&!nextBtn.disabled)nextBtn.click();
+  if(e.code==='Space'||e.key===' '){
+   e.preventDefault();
+   e.stopPropagation();
+   const nextBtn=document.getElementById('next-top');
+   if(nextBtn&&!nextBtn.disabled)nextBtn.click();
+  }else if(e.key.toLowerCase()==='r'){
+   const resetQBtn=document.getElementById('reset-question-top');
+   if(resetQBtn&&!resetQBtn.disabled){e.preventDefault();e.stopPropagation();resetQBtn.click();}
+  }
  },true);
 
  window.addEventListener('storage',e=>{if(e.key===TRACK_KEY||e.key===THEME_KEY)styleCards();});
