@@ -208,50 +208,345 @@ boot();
   });
  }
 
- // Apply open-count transparency & color depth to dashboard topic cards
+ const D2={"enabled":true,"model":"gemini-decision-2","meta":{"scored_secs":137,"total_secs":137,"direct_secs":137,"rollup_secs":0,"tier_counts":{"p0_urgent":96,"p1_high":41,"p2_standard":0,"p3_maintenance":0}},"chapters":{"topic:0:0":{"t":0,"r":134.54,"e":2.52,"d":1.73,"u":0.7,"g":0.91,"m":"active_recall_mcqs","title":"1. Heart Sounds Part 1 (p. 7)","rs":"Tier p0_urgent (urgency 0.70): importance 2.52/3, difficulty 1.73/3, high-yield 95%, gap risk 91% -> Active Recall MCQs.","sc":"chapter"},"topic:0:1":{"t":0,"r":136.03,"e":2.49,"d":1.94,"u":0.76,"g":0.94,"m":"comparison_table","title":"2. Heart Sounds Part 2 (p. 14)","rs":"Tier p0_urgent (urgency 0.76): importance 2.49/3, difficulty 1.94/3, high-yield 96%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:0:2":{"t":0,"r":136.81,"e":2.52,"d":1.95,"u":0.79,"g":0.96,"m":"active_recall_mcqs","title":"3. Heart Sounds Part 3 (p. 21)","rs":"Tier p0_urgent (urgency 0.79): importance 2.52/3, difficulty 1.95/3, high-yield 97%, gap risk 96% -> Active Recall MCQs.","sc":"chapter"},"topic:0:3":{"t":1,"r":108.27,"e":2.27,"d":1.93,"u":0.72,"g":0.92,"m":"active_recall_mcqs","title":"4. Mitral Valve Prolapse (p. 27)","rs":"Tier p1_high (urgency 0.72): importance 2.27/3, difficulty 1.93/3, high-yield 97%, gap risk 92% -> Active Recall MCQs.","sc":"chapter"},"topic:0:4":{"t":0,"r":135.3,"e":2.48,"d":1.83,"u":0.72,"g":0.94,"m":"comparison_table","title":"5. Mitral Regurgitation (p. 32)","rs":"Tier p0_urgent (urgency 0.72): importance 2.48/3, difficulty 1.83/3, high-yield 98%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:0:5":{"t":1,"r":113.33,"e":2.63,"d":2.02,"u":0.73,"g":0.94,"m":"active_recall_mcqs","title":"6. Aortic Stenosis (p. 36)","rs":"Tier p1_high (urgency 0.73): importance 2.63/3, difficulty 2.02/3, high-yield 98%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:0:6":{"t":0,"r":138.2,"e":2.53,"d":2.15,"u":0.74,"g":0.95,"m":"quick_flashcard_skim","title":"7. Aortic Regurgitation (p. 42)","rs":"Tier p0_urgent (urgency 0.74): importance 2.53/3, difficulty 2.15/3, high-yield 98%, gap risk 95% -> Quick Skim.","sc":"chapter"},"topic:0:7":{"t":1,"r":95.69,"e":1.52,"d":1.51,"u":0.55,"g":0.84,"m":"active_recall_mcqs","title":"8. Tricuspid Stenosis (p. 48)","rs":"Tier p1_high (urgency 0.55): importance 1.52/3, difficulty 1.51/3, high-yield 95%, gap risk 84% -> Active Recall MCQs.","sc":"chapter"},"topic:0:8":{"t":1,"r":106.21,"e":1.96,"d":2.1,"u":0.62,"g":0.95,"m":"comparison_table","title":"9. Tricuspid Regurgitation, Pulmonic Stenosis and Pulmonic Regurgitation (p. 52)","rs":"Tier p1_high (urgency 0.62): importance 1.96/3, difficulty 2.10/3, high-yield 98%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:0:9":{"t":0,"r":140.1,"e":2.68,"d":2.16,"u":0.82,"g":0.96,"m":"comparison_table","title":"10. Murmurs (p. 57)","rs":"Tier p0_urgent (urgency 0.82): importance 2.68/3, difficulty 2.16/3, high-yield 98%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:0:10":{"t":1,"r":103.23,"e":2.01,"d":1.64,"u":0.63,"g":0.91,"m":"active_recall_mcqs","title":"11. Takotsubo Cardiomyopathies and Brugada Syndrome (p. 67)","rs":"Tier p1_high (urgency 0.63): importance 2.01/3, difficulty 1.64/3, high-yield 97%, gap risk 91% -> Active Recall MCQs.","sc":"chapter"},"topic:0:11":{"t":0,"r":139.24,"e":2.6,"d":2.19,"u":0.82,"g":0.97,"m":"active_recall_mcqs","title":"12. ECG and Arrhythmias (p. 72)","rs":"Tier p0_urgent (urgency 0.82): importance 2.60/3, difficulty 2.19/3, high-yield 97%, gap risk 97% -> Active Recall MCQs.","sc":"chapter"},"topic:0:12":{"t":0,"r":136.07,"e":2.54,"d":1.84,"u":0.77,"g":0.95,"m":"comparison_table","title":"13. ECG Changes in Hypokalemia & Hyperkalemia (p. 90)","rs":"Tier p0_urgent (urgency 0.77): importance 2.54/3, difficulty 1.84/3, high-yield 97%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:0:13":{"t":0,"r":139.24,"e":2.73,"d":1.95,"u":0.83,"g":0.96,"m":"comparison_table","title":"14. Ischemic Heart Disease Part 1 (p. 94)","rs":"Tier p0_urgent (urgency 0.83): importance 2.73/3, difficulty 1.95/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:0:14":{"t":0,"r":139.21,"e":2.74,"d":1.97,"u":0.84,"g":0.94,"m":"active_recall_mcqs","title":"15. Ischemic Heart Disease Part 2 (p. 103)","rs":"Tier p0_urgent (urgency 0.84): importance 2.74/3, difficulty 1.97/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:0:15":{"t":0,"r":135.15,"e":2.48,"d":1.82,"u":0.75,"g":0.95,"m":"comparison_table","title":"16. Symptomatic Bradycardia with a Pulse (p. 114)","rs":"Tier p0_urgent (urgency 0.75): importance 2.48/3, difficulty 1.82/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:0:16":{"t":0,"r":135.27,"e":2.49,"d":1.8,"u":0.75,"g":0.95,"m":"comparison_table","title":"17. Congenital Heart Disease (p. 118)","rs":"Tier p0_urgent (urgency 0.75): importance 2.49/3, difficulty 1.80/3, high-yield 97%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:0:17":{"t":1,"r":107.07,"e":2.07,"d":2.07,"u":0.67,"g":0.95,"m":"comparison_table","title":"18. Metabolic-Syndrome-X and Syndrome-Z (p. 126)","rs":"Tier p1_high (urgency 0.67): importance 2.07/3, difficulty 2.07/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:0:18":{"t":0,"r":139.74,"e":2.62,"d":2.22,"u":0.79,"g":0.97,"m":"comparison_table","title":"19. Hypertension (p. 129)","rs":"Tier p0_urgent (urgency 0.79): importance 2.62/3, difficulty 2.22/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:0:19":{"t":0,"r":134.54,"e":2.32,"d":1.98,"u":0.71,"g":0.96,"m":"comparison_table","title":"20. Diseases of Pericardium (p. 137)","rs":"Tier p0_urgent (urgency 0.71): importance 2.32/3, difficulty 1.98/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:0:20":{"t":0,"r":136.37,"e":2.68,"d":1.66,"u":0.75,"g":0.93,"m":"active_recall_mcqs","title":"21. Congestive Heart Failure (p. 145)","rs":"Tier p0_urgent (urgency 0.75): importance 2.68/3, difficulty 1.66/3, high-yield 97%, gap risk 93% -> Active Recall MCQs.","sc":"chapter"},"topic:0:21":{"t":0,"r":130.62,"e":2.27,"d":1.61,"u":0.71,"g":0.9,"m":"comparison_table","title":"22. Bundle Branch Block (p. 154)","rs":"Tier p0_urgent (urgency 0.71): importance 2.27/3, difficulty 1.61/3, high-yield 94%, gap risk 90% -> Comparison Table.","sc":"chapter"},"topic:0:22":{"t":0,"r":136.09,"e":2.62,"d":1.7,"u":0.74,"g":0.94,"m":"active_recall_mcqs","title":"23. Rheumatic Heart Disease (p. 157)","rs":"Tier p0_urgent (urgency 0.74): importance 2.62/3, difficulty 1.70/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:0:23":{"t":0,"r":136.32,"e":2.62,"d":1.75,"u":0.77,"g":0.94,"m":"active_recall_mcqs","title":"24. Infective Endocarditis (p. 164)","rs":"Tier p0_urgent (urgency 0.77): importance 2.62/3, difficulty 1.75/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:0:24":{"t":0,"r":137.76,"e":2.5,"d":2.16,"u":0.78,"g":0.95,"m":"comparison_table","title":"25. Cardiomyopathy (p. 171)","rs":"Tier p0_urgent (urgency 0.78): importance 2.50/3, difficulty 2.16/3, high-yield 97%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:0:25":{"t":1,"r":100.55,"e":1.88,"d":1.54,"u":0.61,"g":0.89,"m":"comparison_table","title":"26. Multifocal Atrial Tachycardia (p. 177)","rs":"Tier p1_high (urgency 0.61): importance 1.88/3, difficulty 1.54/3, high-yield 93%, gap risk 89% -> Comparison Table.","sc":"chapter"},"topic:0:26":{"t":0,"r":135.18,"e":2.49,"d":1.85,"u":0.74,"g":0.93,"m":"active_recall_mcqs","title":"27. Cardiology Image Based Question (p. 180)","rs":"Tier p0_urgent (urgency 0.74): importance 2.49/3, difficulty 1.85/3, high-yield 95%, gap risk 93% -> Active Recall MCQs.","sc":"chapter"},"topic:1:0":{"t":1,"r":106.12,"e":2.5,"d":1.38,"u":0.65,"g":0.84,"m":"flowchart_drill","title":"28. Basic Life Support (p. 188)","rs":"Tier p1_high (urgency 0.65): importance 2.50/3, difficulty 1.38/3, high-yield 94%, gap risk 84% -> Flowchart Drill.","sc":"chapter"},"topic:1:2":{"t":0,"r":135.19,"e":2.58,"d":1.77,"u":0.72,"g":0.9,"m":"flowchart_drill","title":"30. Advanced Cardiac Life Support (p. 197)","rs":"Tier p0_urgent (urgency 0.72): importance 2.58/3, difficulty 1.77/3, high-yield 93%, gap risk 90% -> Flowchart Drill.","sc":"chapter"},"topic:1:3":{"t":0,"r":134.43,"e":2.37,"d":1.95,"u":0.73,"g":0.92,"m":"active_recall_mcqs","title":"31. Mechanical Ventilation (p. 203)","rs":"Tier p0_urgent (urgency 0.73): importance 2.37/3, difficulty 1.95/3, high-yield 96%, gap risk 92% -> Active Recall MCQs.","sc":"chapter"},"topic:1:4":{"t":1,"r":107.59,"e":2.2,"d":1.92,"u":0.71,"g":0.96,"m":"flowchart_drill","title":"32. Massive Transfusion Protocol (p. 208)","rs":"Tier p1_high (urgency 0.71): importance 2.20/3, difficulty 1.92/3, high-yield 95%, gap risk 96% -> Flowchart Drill.","sc":"chapter"},"topic:1:5":{"t":0,"r":136.92,"e":2.59,"d":1.86,"u":0.75,"g":0.96,"m":"flowchart_drill","title":"33. ARDS (p. 212)","rs":"Tier p0_urgent (urgency 0.75): importance 2.59/3, difficulty 1.86/3, high-yield 97%, gap risk 96% -> Flowchart Drill.","sc":"chapter"},"topic:1:6":{"t":1,"r":104.86,"e":2.2,"d":1.58,"u":0.69,"g":0.93,"m":"comparison_table","title":"34. Snake Bite (p. 218)","rs":"Tier p1_high (urgency 0.69): importance 2.20/3, difficulty 1.58/3, high-yield 94%, gap risk 93% -> Comparison Table.","sc":"chapter"},"topic:1:7":{"t":1,"r":100.81,"e":1.85,"d":1.58,"u":0.62,"g":0.93,"m":"flowchart_drill","title":"35. High Altitude Pulmonary Edema and Hypothermia (p. 224)","rs":"Tier p1_high (urgency 0.62): importance 1.85/3, difficulty 1.58/3, high-yield 94%, gap risk 93% -> Flowchart Drill.","sc":"chapter"},"topic:2:0":{"t":0,"r":137.85,"e":2.72,"d":1.77,"u":0.78,"g":0.96,"m":"comparison_table","title":"36. Diabetes Mellitus Part 1 (p. 229)","rs":"Tier p0_urgent (urgency 0.78): importance 2.72/3, difficulty 1.77/3, high-yield 98%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:2:1":{"t":0,"r":137.66,"e":2.63,"d":1.92,"u":0.81,"g":0.95,"m":"comparison_table","title":"37. Diabetes Mellitus Part 2 (p. 237)","rs":"Tier p0_urgent (urgency 0.81): importance 2.63/3, difficulty 1.92/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:2:2":{"t":0,"r":139.27,"e":2.68,"d":2.05,"u":0.76,"g":0.97,"m":"comparison_table","title":"38. Diabetic Ketoacidosis and Hyperosmolar Coma (p. 248)","rs":"Tier p0_urgent (urgency 0.76): importance 2.68/3, difficulty 2.05/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:2:3":{"t":0,"r":135.99,"e":2.46,"d":1.99,"u":0.72,"g":0.94,"m":"comparison_table","title":"39. Diseases of Adrenal Gland (p. 255)","rs":"Tier p0_urgent (urgency 0.72): importance 2.46/3, difficulty 1.99/3, high-yield 96%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:2:4":{"t":0,"r":138.64,"e":2.61,"d":2.07,"u":0.82,"g":0.97,"m":"flowchart_drill","title":"40. Cushing Syndrome (p. 266)","rs":"Tier p0_urgent (urgency 0.82): importance 2.61/3, difficulty 2.07/3, high-yield 97%, gap risk 97% -> Flowchart Drill.","sc":"chapter"},"topic:2:5":{"t":0,"r":136.94,"e":2.56,"d":1.92,"u":0.8,"g":0.96,"m":"comparison_table","title":"41. Diseases of Thyroid (p. 270)","rs":"Tier p0_urgent (urgency 0.80): importance 2.56/3, difficulty 1.92/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:2:6":{"t":1,"r":107.31,"e":2.1,"d":2.01,"u":0.68,"g":0.97,"m":"comparison_table","title":"42. Pancreatic Neuroendocrine Tumors (p. 280)","rs":"Tier p1_high (urgency 0.68): importance 2.10/3, difficulty 2.01/3, high-yield 98%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:2:7":{"t":0,"r":136.18,"e":2.46,"d":1.99,"u":0.73,"g":0.96,"m":"comparison_table","title":"43. Disorders of Parathyroid Gland (p. 286)","rs":"Tier p0_urgent (urgency 0.73): importance 2.46/3, difficulty 1.99/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:2:8":{"t":0,"r":136.57,"e":2.36,"d":2.2,"u":0.73,"g":0.96,"m":"comparison_table","title":"44. Multiple Endocrine Neoplasia (p. 295)","rs":"Tier p0_urgent (urgency 0.73): importance 2.36/3, difficulty 2.20/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:2:9":{"t":1,"r":111.11,"e":2.49,"d":1.9,"u":0.71,"g":0.97,"m":"comparison_table","title":"45. Diseases of Anterior Pituitary (p. 299)","rs":"Tier p1_high (urgency 0.71): importance 2.49/3, difficulty 1.90/3, high-yield 98%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:3:0":{"t":0,"r":137.17,"e":2.57,"d":1.95,"u":0.77,"g":0.96,"m":"comparison_table","title":"47. Electrolyte Imbalances (p. 306)","rs":"Tier p0_urgent (urgency 0.77): importance 2.57/3, difficulty 1.95/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:3:1":{"t":0,"r":135.95,"e":2.31,"d":2.22,"u":0.78,"g":0.97,"m":"comparison_table","title":"48. Bartter Syndrome, Gitelman Syndrome, Liddle Syndrome and Comparison with SIADH (p. 317)","rs":"Tier p0_urgent (urgency 0.78): importance 2.31/3, difficulty 2.22/3, high-yield 95%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:3:2":{"t":0,"r":133.46,"e":2.06,"d":2.26,"u":0.66,"g":0.96,"m":"comparison_table","title":"49. Ciliopathies (p. 325)","rs":"Tier p0_urgent (urgency 0.66): importance 2.06/3, difficulty 2.26/3, high-yield 98%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:3:3":{"t":1,"r":112.23,"e":2.42,"d":2.2,"u":0.68,"g":0.96,"m":"comparison_table","title":"50. Polycystic Kidney Disease (p. 330)","rs":"Tier p1_high (urgency 0.68): importance 2.42/3, difficulty 2.20/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:3:4":{"t":0,"r":137.24,"e":2.5,"d":2.07,"u":0.76,"g":0.97,"m":"comparison_table","title":"51. Thrombotic Thrombocytopenic Purpura (p. 334)","rs":"Tier p0_urgent (urgency 0.76): importance 2.50/3, difficulty 2.07/3, high-yield 95%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:3:5":{"t":0,"r":136.79,"e":2.52,"d":1.93,"u":0.74,"g":0.97,"m":"comparison_table","title":"52. Kidney Urine analysis (p. 339)","rs":"Tier p0_urgent (urgency 0.74): importance 2.52/3, difficulty 1.93/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:3:6":{"t":0,"r":137.68,"e":2.65,"d":1.87,"u":0.78,"g":0.97,"m":"comparison_table","title":"53. Acute Kidney Injury (p. 346)","rs":"Tier p0_urgent (urgency 0.78): importance 2.65/3, difficulty 1.87/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:3:7":{"t":0,"r":137.26,"e":2.63,"d":1.87,"u":0.76,"g":0.95,"m":"active_recall_mcqs","title":"54. Chronic Kidney Disease (p. 357)","rs":"Tier p0_urgent (urgency 0.76): importance 2.63/3, difficulty 1.87/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:3:8":{"t":0,"r":135.55,"e":2.48,"d":1.87,"u":0.73,"g":0.94,"m":"comparison_table","title":"55. Kidney Stone (p. 367)","rs":"Tier p0_urgent (urgency 0.73): importance 2.48/3, difficulty 1.87/3, high-yield 96%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:3:9":{"t":0,"r":135.34,"e":2.36,"d":2.03,"u":0.77,"g":0.97,"m":"comparison_table","title":"56. Renal Tubular Acidosis (p. 372)","rs":"Tier p0_urgent (urgency 0.77): importance 2.36/3, difficulty 2.03/3, high-yield 96%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:3:10":{"t":0,"r":139.4,"e":2.71,"d":2.04,"u":0.77,"g":0.96,"m":"comparison_table","title":"57. Nephrotic and Nephritic Syndrome (p. 378)","rs":"Tier p0_urgent (urgency 0.77): importance 2.71/3, difficulty 2.04/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:3:11":{"t":1,"r":107.36,"e":2.3,"d":1.72,"u":0.68,"g":0.94,"m":"active_recall_mcqs","title":"58. Renal Artery Stenosis (p. 388)","rs":"Tier p1_high (urgency 0.68): importance 2.30/3, difficulty 1.72/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:4:0":{"t":0,"r":136.96,"e":2.58,"d":1.9,"u":0.77,"g":0.95,"m":"flowchart_drill","title":"59. GI Bleeding (p. 392)","rs":"Tier p0_urgent (urgency 0.77): importance 2.58/3, difficulty 1.90/3, high-yield 96%, gap risk 95% -> Flowchart Drill.","sc":"chapter"},"topic:4:1":{"t":0,"r":136.3,"e":2.65,"d":1.71,"u":0.75,"g":0.93,"m":"comparison_table","title":"60. Peptic Ulcer Disease (p. 400)","rs":"Tier p0_urgent (urgency 0.75): importance 2.65/3, difficulty 1.71/3, high-yield 96%, gap risk 93% -> Comparison Table.","sc":"chapter"},"topic:4:2":{"t":1,"r":109.99,"e":2.32,"d":2.06,"u":0.73,"g":0.95,"m":"active_recall_mcqs","title":"61. Zollinger Ellison Syndrome (p. 407)","rs":"Tier p1_high (urgency 0.73): importance 2.32/3, difficulty 2.06/3, high-yield 98%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:4:3":{"t":0,"r":136.12,"e":2.44,"d":1.99,"u":0.74,"g":0.96,"m":"comparison_table","title":"62. Malabsorption Syndrome (p. 412)","rs":"Tier p0_urgent (urgency 0.74): importance 2.44/3, difficulty 1.99/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:4:4":{"t":0,"r":138.13,"e":2.58,"d":2.04,"u":0.81,"g":0.97,"m":"comparison_table","title":"63. Inflammatory Bowel Disease (p. 420)","rs":"Tier p0_urgent (urgency 0.81): importance 2.58/3, difficulty 2.04/3, high-yield 98%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:4:5":{"t":1,"r":106.43,"e":2.2,"d":1.75,"u":0.64,"g":0.95,"m":"comparison_table","title":"64. Irritable Bowel Syndrome (p. 427)","rs":"Tier p1_high (urgency 0.64): importance 2.20/3, difficulty 1.75/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:5:0":{"t":0,"r":137.41,"e":2.46,"d":2.16,"u":0.71,"g":0.96,"m":"comparison_table","title":"65. Chronic Lymphocytic Leukemia (p. 432)","rs":"Tier p0_urgent (urgency 0.71): importance 2.46/3, difficulty 2.16/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:5:1":{"t":0,"r":138.62,"e":2.63,"d":2.08,"u":0.75,"g":0.93,"m":"active_recall_mcqs","title":"66. Chronic Myeloid Leukemia (p. 437)","rs":"Tier p0_urgent (urgency 0.75): importance 2.63/3, difficulty 2.08/3, high-yield 97%, gap risk 93% -> Active Recall MCQs.","sc":"chapter"},"topic:5:2":{"t":0,"r":139.68,"e":2.55,"d":2.36,"u":0.77,"g":0.95,"m":"comparison_table","title":"67. Acute Myeloid Leukemia (p. 441)","rs":"Tier p0_urgent (urgency 0.77): importance 2.55/3, difficulty 2.36/3, high-yield 97%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:5:3":{"t":0,"r":140.6,"e":2.62,"d":2.37,"u":0.76,"g":0.95,"m":"comparison_table","title":"68. Acute Lymphoblastic Leukemia (p. 446)","rs":"Tier p0_urgent (urgency 0.76): importance 2.62/3, difficulty 2.37/3, high-yield 97%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:5:4":{"t":0,"r":140.27,"e":2.63,"d":2.28,"u":0.77,"g":0.96,"m":"active_recall_mcqs","title":"69. Multiple Myeloma (p. 452)","rs":"Tier p0_urgent (urgency 0.77): importance 2.63/3, difficulty 2.28/3, high-yield 98%, gap risk 96% -> Active Recall MCQs.","sc":"chapter"},"topic:5:5":{"t":1,"r":107.11,"e":2.2,"d":1.88,"u":0.7,"g":0.94,"m":"comparison_table","title":"70. Blood Components (p. 460)","rs":"Tier p1_high (urgency 0.70): importance 2.20/3, difficulty 1.88/3, high-yield 95%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:5:6":{"t":1,"r":108.41,"e":2.32,"d":1.87,"u":0.7,"g":0.95,"m":"active_recall_mcqs","title":"71. Complications of Blood Transfusion (p. 464)","rs":"Tier p1_high (urgency 0.70): importance 2.32/3, difficulty 1.87/3, high-yield 93%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:5:7":{"t":0,"r":138.06,"e":2.56,"d":2.07,"u":0.74,"g":0.96,"m":"comparison_table","title":"72. Hodgkins and Non-Hodgkins Lymphoma (p. 472)","rs":"Tier p0_urgent (urgency 0.74): importance 2.56/3, difficulty 2.07/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:5:8":{"t":0,"r":137.99,"e":2.6,"d":2.01,"u":0.75,"g":0.95,"m":"comparison_table","title":"73. Thalassemia (p. 479)","rs":"Tier p0_urgent (urgency 0.75): importance 2.60/3, difficulty 2.01/3, high-yield 98%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:5:9":{"t":0,"r":137.48,"e":2.58,"d":1.98,"u":0.76,"g":0.95,"m":"comparison_table","title":"74. Sickle Cell Disease, G-6PD Deficiency and Other Hemolytic Anemias (p. 486)","rs":"Tier p0_urgent (urgency 0.76): importance 2.58/3, difficulty 1.98/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:5:10":{"t":1,"r":107.75,"e":2.21,"d":1.97,"u":0.63,"g":0.94,"m":"comparison_table","title":"75. Sideroblastic Anemia (p. 494)","rs":"Tier p1_high (urgency 0.63): importance 2.21/3, difficulty 1.97/3, high-yield 95%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:5:11":{"t":0,"r":138.55,"e":2.54,"d":2.16,"u":0.78,"g":0.97,"m":"comparison_table","title":"76. Platelet Disorders (p. 497)","rs":"Tier p0_urgent (urgency 0.78): importance 2.54/3, difficulty 2.16/3, high-yield 98%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:6:0":{"t":0,"r":136.95,"e":2.7,"d":1.73,"u":0.81,"g":0.94,"m":"active_recall_mcqs","title":"77. Stroke (p. 503)","rs":"Tier p0_urgent (urgency 0.81): importance 2.70/3, difficulty 1.73/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:6:1":{"t":0,"r":133.59,"e":2.44,"d":1.67,"u":0.71,"g":0.94,"m":"active_recall_mcqs","title":"78. Headache and Migraine (p. 512)","rs":"Tier p0_urgent (urgency 0.71): importance 2.44/3, difficulty 1.67/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:6:2":{"t":0,"r":135.74,"e":2.63,"d":1.73,"u":0.77,"g":0.93,"m":"comparison_table","title":"79. Epilepsy and EEG (p. 521)","rs":"Tier p0_urgent (urgency 0.77): importance 2.63/3, difficulty 1.73/3, high-yield 92%, gap risk 93% -> Comparison Table.","sc":"chapter"},"topic:6:3":{"t":0,"r":134.17,"e":2.43,"d":1.78,"u":0.74,"g":0.95,"m":"flowchart_drill","title":"80. Raised ICP and Brain Death (p. 533)","rs":"Tier p0_urgent (urgency 0.74): importance 2.43/3, difficulty 1.78/3, high-yield 95%, gap risk 95% -> Flowchart Drill.","sc":"chapter"},"topic:6:4":{"t":0,"r":137.57,"e":2.64,"d":1.88,"u":0.81,"g":0.96,"m":"comparison_table","title":"81. Meningitis Part 1 (p. 542)","rs":"Tier p0_urgent (urgency 0.81): importance 2.64/3, difficulty 1.88/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:6:5":{"t":0,"r":137.86,"e":2.63,"d":1.93,"u":0.78,"g":0.96,"m":"comparison_table","title":"82. Meningitis Part 2 (p. 548)","rs":"Tier p0_urgent (urgency 0.78): importance 2.63/3, difficulty 1.93/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:6:6":{"t":0,"r":137.34,"e":2.58,"d":1.97,"u":0.74,"g":0.94,"m":"active_recall_mcqs","title":"83. Parkinsonism and Parkinsons Disease (p. 555)","rs":"Tier p0_urgent (urgency 0.74): importance 2.58/3, difficulty 1.97/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:6:7":{"t":0,"r":138.44,"e":2.66,"d":1.99,"u":0.78,"g":0.94,"m":"active_recall_mcqs","title":"84. Myasthenia Gravis (p. 563)","rs":"Tier p0_urgent (urgency 0.78): importance 2.66/3, difficulty 1.99/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:6:8":{"t":0,"r":137.51,"e":2.59,"d":1.96,"u":0.75,"g":0.96,"m":"comparison_table","title":"85. Guillian Barre Syndrome (p. 569)","rs":"Tier p0_urgent (urgency 0.75): importance 2.59/3, difficulty 1.96/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:6:9":{"t":0,"r":136.6,"e":2.53,"d":1.99,"u":0.71,"g":0.93,"m":"comparison_table","title":"86. Alzheimer's Disease (p. 573)","rs":"Tier p0_urgent (urgency 0.71): importance 2.53/3, difficulty 1.99/3, high-yield 95%, gap risk 93% -> Comparison Table.","sc":"chapter"},"topic:6:10":{"t":0,"r":138.9,"e":2.63,"d":2.09,"u":0.77,"g":0.96,"m":"comparison_table","title":"87. Multiple Sclerosis (p. 580)","rs":"Tier p0_urgent (urgency 0.77): importance 2.63/3, difficulty 2.09/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:6:11":{"t":1,"r":108.84,"e":2.26,"d":2.05,"u":0.69,"g":0.93,"m":"comparison_table","title":"88. Neuromyelitis Optica Spectrum Disorder (p. 586)","rs":"Tier p1_high (urgency 0.69): importance 2.26/3, difficulty 2.05/3, high-yield 95%, gap risk 93% -> Comparison Table.","sc":"chapter"},"topic:6:12":{"t":0,"r":135.07,"e":2.41,"d":1.92,"u":0.7,"g":0.95,"m":"comparison_table","title":"89. Amyotrophic Lateral Sclerosis and Motor Neuron Disease (p. 590)","rs":"Tier p0_urgent (urgency 0.70): importance 2.41/3, difficulty 1.92/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:6:13":{"t":0,"r":135.34,"e":2.44,"d":1.91,"u":0.74,"g":0.95,"m":"comparison_table","title":"90. Syringomelia and Conus Medullaris Syndrome (p. 594)","rs":"Tier p0_urgent (urgency 0.74): importance 2.44/3, difficulty 1.91/3, high-yield 95%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:6:14":{"t":1,"r":102.8,"e":1.66,"d":2.19,"u":0.66,"g":0.94,"m":"comparison_table","title":"91. Channelopathies (p. 601)","rs":"Tier p1_high (urgency 0.66): importance 1.66/3, difficulty 2.19/3, high-yield 95%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:6:15":{"t":0,"r":137.43,"e":2.61,"d":1.94,"u":0.78,"g":0.94,"m":"active_recall_mcqs","title":"92. Subarachnoid Hemorrhage (p. 605)","rs":"Tier p0_urgent (urgency 0.78): importance 2.61/3, difficulty 1.94/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:6:16":{"t":0,"r":136.96,"e":2.63,"d":1.83,"u":0.77,"g":0.94,"m":"flowchart_drill","title":"93. Transient Ischemic Attack and Stroke Interventions (p. 610)","rs":"Tier p0_urgent (urgency 0.77): importance 2.63/3, difficulty 1.83/3, high-yield 96%, gap risk 94% -> Flowchart Drill.","sc":"chapter"},"topic:6:17":{"t":0,"r":134.43,"e":2.42,"d":1.85,"u":0.71,"g":0.92,"m":"active_recall_mcqs","title":"94. Neurocysticercosis and Brain Tumors (p. 620)","rs":"Tier p0_urgent (urgency 0.71): importance 2.42/3, difficulty 1.85/3, high-yield 96%, gap risk 92% -> Active Recall MCQs.","sc":"chapter"},"topic:6:18":{"t":0,"r":138.21,"e":2.61,"d":2.03,"u":0.75,"g":0.96,"m":"comparison_table","title":"95. Intracranial Hemorrhage (p. 628)","rs":"Tier p0_urgent (urgency 0.75): importance 2.61/3, difficulty 2.03/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:7:0":{"t":0,"r":139.29,"e":2.68,"d":2.07,"u":0.79,"g":0.96,"m":"comparison_table","title":"96. Systemic Lupus Erythematosus (p. 634)","rs":"Tier p0_urgent (urgency 0.79): importance 2.68/3, difficulty 2.07/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:7:1":{"t":0,"r":137.37,"e":2.62,"d":1.93,"u":0.76,"g":0.94,"m":"active_recall_mcqs","title":"97. Rheumatoid Arthritis (p. 643)","rs":"Tier p0_urgent (urgency 0.76): importance 2.62/3, difficulty 1.93/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:7:2":{"t":0,"r":135.47,"e":2.44,"d":1.9,"u":0.71,"g":0.97,"m":"comparison_table","title":"98. Crystal Arthropathy (p. 649)","rs":"Tier p0_urgent (urgency 0.71): importance 2.44/3, difficulty 1.90/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:7:3":{"t":0,"r":135.41,"e":2.38,"d":2.03,"u":0.69,"g":0.95,"m":"comparison_table","title":"99. Vasculitis (p. 654)","rs":"Tier p0_urgent (urgency 0.69): importance 2.38/3, difficulty 2.03/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:7:4":{"t":0,"r":134.48,"e":2.37,"d":1.93,"u":0.71,"g":0.95,"m":"comparison_table","title":"100. Scleroderma Sjogren Syndrome (p. 662)","rs":"Tier p0_urgent (urgency 0.71): importance 2.37/3, difficulty 1.93/3, high-yield 95%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:7:5":{"t":0,"r":136.71,"e":2.49,"d":2.01,"u":0.72,"g":0.95,"m":"active_recall_mcqs","title":"101. Sarcoidosis (p. 669)","rs":"Tier p0_urgent (urgency 0.72): importance 2.49/3, difficulty 2.01/3, high-yield 98%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:7:6":{"t":1,"r":101.82,"e":1.84,"d":1.87,"u":0.52,"g":0.86,"m":"active_recall_mcqs","title":"102. IgG4 Related Disease (p. 676)","rs":"Tier p1_high (urgency 0.52): importance 1.84/3, difficulty 1.87/3, high-yield 94%, gap risk 86% -> Active Recall MCQs.","sc":"chapter"},"topic:7:7":{"t":1,"r":110.58,"e":2.53,"d":1.78,"u":0.7,"g":0.95,"m":"active_recall_mcqs","title":"103. Axial Spondyloarthritis (p. 679)","rs":"Tier p1_high (urgency 0.70): importance 2.53/3, difficulty 1.78/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:8:0":{"t":0,"r":138.41,"e":2.62,"d":2.04,"u":0.82,"g":0.96,"m":"comparison_table","title":"104. Hepatitis B (p. 684)","rs":"Tier p0_urgent (urgency 0.82): importance 2.62/3, difficulty 2.04/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:8:1":{"t":0,"r":137.31,"e":2.53,"d":2.03,"u":0.77,"g":0.96,"m":"comparison_table","title":"105. Hepatitis C-D and Fulminant Hepatic Failure (p. 692)","rs":"Tier p0_urgent (urgency 0.77): importance 2.53/3, difficulty 2.03/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:8:2":{"t":1,"r":110.05,"e":2.36,"d":1.97,"u":0.73,"g":0.96,"m":"comparison_table","title":"106. Hepatorenal Syndrome and Hepatopulmonary Syndrome (p. 700)","rs":"Tier p1_high (urgency 0.73): importance 2.36/3, difficulty 1.97/3, high-yield 98%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:8:3":{"t":0,"r":133.1,"e":2.28,"d":1.91,"u":0.69,"g":0.93,"m":"comparison_table","title":"107. Autoimmune Hepatitis (p. 703)","rs":"Tier p0_urgent (urgency 0.69): importance 2.28/3, difficulty 1.91/3, high-yield 94%, gap risk 93% -> Comparison Table.","sc":"chapter"},"topic:8:4":{"t":0,"r":138.11,"e":2.61,"d":2.03,"u":0.74,"g":0.95,"m":"comparison_table","title":"108. Cirrhosis and Its Complications (p. 705)","rs":"Tier p0_urgent (urgency 0.74): importance 2.61/3, difficulty 2.03/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:8:5":{"t":0,"r":133.79,"e":2.37,"d":1.84,"u":0.68,"g":0.94,"m":"comparison_table","title":"109. PBC and PSC (p. 715)","rs":"Tier p0_urgent (urgency 0.68): importance 2.37/3, difficulty 1.84/3, high-yield 95%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:8:6":{"t":0,"r":137.44,"e":2.51,"d":2.09,"u":0.72,"g":0.95,"m":"comparison_table","title":"110. Wilson Disease and Hemochromatosis (p. 719)","rs":"Tier p0_urgent (urgency 0.72): importance 2.51/3, difficulty 2.09/3, high-yield 97%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:8:7":{"t":1,"r":111.04,"e":2.48,"d":1.93,"u":0.69,"g":0.95,"m":"active_recall_mcqs","title":"111. Alcoholic Hepatitis (p. 729)","rs":"Tier p1_high (urgency 0.69): importance 2.48/3, difficulty 1.93/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:8:8":{"t":1,"r":109.45,"e":2.21,"d":2.17,"u":0.71,"g":0.96,"m":"comparison_table","title":"112. Hereditary Hyperbilirubinemia (p. 734)","rs":"Tier p1_high (urgency 0.71): importance 2.21/3, difficulty 2.17/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:8:9":{"t":1,"r":110.6,"e":2.44,"d":1.94,"u":0.73,"g":0.95,"m":"active_recall_mcqs","title":"113. Paracetamol and Iron Toxicity (p. 738)","rs":"Tier p1_high (urgency 0.73): importance 2.44/3, difficulty 1.94/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:8:10":{"t":1,"r":105.38,"e":2.19,"d":1.69,"u":0.61,"g":0.89,"m":"active_recall_mcqs","title":"114. Budd Chiari Syndrome (p. 742)","rs":"Tier p1_high (urgency 0.61): importance 2.19/3, difficulty 1.69/3, high-yield 97%, gap risk 89% -> Active Recall MCQs.","sc":"chapter"},"topic:9:0":{"t":0,"r":136.55,"e":2.55,"d":1.96,"u":0.71,"g":0.9,"m":"active_recall_mcqs","title":"115. Cystic Fibrosis (p. 746)","rs":"Tier p0_urgent (urgency 0.71): importance 2.55/3, difficulty 1.96/3, high-yield 97%, gap risk 90% -> Active Recall MCQs.","sc":"chapter"},"topic:9:1":{"t":1,"r":108.47,"e":2.44,"d":1.65,"u":0.66,"g":0.93,"m":"active_recall_mcqs","title":"116. Obstructive Sleep Apnea (p. 751)","rs":"Tier p1_high (urgency 0.66): importance 2.44/3, difficulty 1.65/3, high-yield 97%, gap risk 93% -> Active Recall MCQs.","sc":"chapter"},"topic:9:2":{"t":0,"r":138.22,"e":2.67,"d":1.94,"u":0.75,"g":0.94,"m":"active_recall_mcqs","title":"117. Pulmonary Thromboembolism (p. 756)","rs":"Tier p0_urgent (urgency 0.75): importance 2.67/3, difficulty 1.94/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:9:3":{"t":1,"r":106.53,"e":2.14,"d":1.86,"u":0.65,"g":0.95,"m":"active_recall_mcqs","title":"118. Fat Embolism Syndrome (p. 762)","rs":"Tier p1_high (urgency 0.65): importance 2.14/3, difficulty 1.86/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:9:4":{"t":1,"r":110.22,"e":2.36,"d":2.03,"u":0.67,"g":0.96,"m":"comparison_table","title":"119. Bronchiectasis (p. 765)","rs":"Tier p1_high (urgency 0.67): importance 2.36/3, difficulty 2.03/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:9:5":{"t":0,"r":137.49,"e":2.67,"d":1.87,"u":0.75,"g":0.95,"m":"active_recall_mcqs","title":"120. Pneumonia (p. 769)","rs":"Tier p0_urgent (urgency 0.75): importance 2.67/3, difficulty 1.87/3, high-yield 94%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:9:6":{"t":0,"r":136.92,"e":2.64,"d":1.8,"u":0.75,"g":0.95,"m":"active_recall_mcqs","title":"121. Bronchial Asthma (p. 776)","rs":"Tier p0_urgent (urgency 0.75): importance 2.64/3, difficulty 1.80/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:9:7":{"t":0,"r":138.13,"e":2.65,"d":1.94,"u":0.75,"g":0.94,"m":"comparison_table","title":"122. COPD (p. 785)","rs":"Tier p0_urgent (urgency 0.75): importance 2.65/3, difficulty 1.94/3, high-yield 98%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:9:8":{"t":1,"r":104.78,"e":2.32,"d":1.49,"u":0.63,"g":0.91,"m":"comparison_table","title":"123. Respiratory Failure (p. 793)","rs":"Tier p1_high (urgency 0.63): importance 2.32/3, difficulty 1.49/3, high-yield 86%, gap risk 91% -> Comparison Table.","sc":"chapter"},"topic:9:9":{"t":0,"r":138.78,"e":2.69,"d":1.98,"u":0.79,"g":0.94,"m":"comparison_table","title":"124. Tuberculosis (p. 795)","rs":"Tier p0_urgent (urgency 0.79): importance 2.69/3, difficulty 1.98/3, high-yield 97%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:9:10":{"t":0,"r":136.7,"e":2.48,"d":2.09,"u":0.73,"g":0.96,"m":"comparison_table","title":"125. Interstitial Lung Disease (p. 803)","rs":"Tier p0_urgent (urgency 0.73): importance 2.48/3, difficulty 2.09/3, high-yield 92%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:9:11":{"t":1,"r":101.98,"e":1.93,"d":1.65,"u":0.55,"g":0.87,"m":"active_recall_mcqs","title":"126. Pulmonary Alveolar Proteinosis (p. 807)","rs":"Tier p1_high (urgency 0.55): importance 1.93/3, difficulty 1.65/3, high-yield 97%, gap risk 87% -> Active Recall MCQs.","sc":"chapter"},"topic:9:12":{"t":1,"r":112.84,"e":2.62,"d":1.94,"u":0.73,"g":0.96,"m":"comparison_table","title":"127. Pleural Effusion (p. 810)","rs":"Tier p1_high (urgency 0.73): importance 2.62/3, difficulty 1.94/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:9:13":{"t":0,"r":135.6,"e":2.6,"d":1.73,"u":0.73,"g":0.92,"m":"active_recall_mcqs","title":"128. Pneumothorax (p. 817)","rs":"Tier p0_urgent (urgency 0.73): importance 2.60/3, difficulty 1.73/3, high-yield 96%, gap risk 92% -> Active Recall MCQs.","sc":"chapter"},"topic:9:14":{"t":0,"r":135.35,"e":2.49,"d":1.88,"u":0.7,"g":0.94,"m":"comparison_table","title":"129. Flow Volume Curve, Spirometry and DLCO (p. 823)","rs":"Tier p0_urgent (urgency 0.70): importance 2.49/3, difficulty 1.88/3, high-yield 94%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:9:15":{"t":0,"r":135.65,"e":2.57,"d":1.78,"u":0.72,"g":0.95,"m":"active_recall_mcqs","title":"130. ABG Analysis Simplified Part 1 (p. 827)","rs":"Tier p0_urgent (urgency 0.72): importance 2.57/3, difficulty 1.78/3, high-yield 93%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:9:16":{"t":1,"r":109.65,"e":2.55,"d":1.75,"u":0.66,"g":0.89,"m":"active_recall_mcqs","title":"131. ABG Analysis Simplified Part 2 (p. 832)","rs":"Tier p1_high (urgency 0.66): importance 2.55/3, difficulty 1.75/3, high-yield 93%, gap risk 89% -> Active Recall MCQs.","sc":"chapter"},"topic:9:17":{"t":0,"r":136.63,"e":2.5,"d":2.08,"u":0.73,"g":0.95,"m":"active_recall_mcqs","title":"132. ABG Analysis Simplified Part 3 (p. 843)","rs":"Tier p0_urgent (urgency 0.73): importance 2.50/3, difficulty 2.08/3, high-yield 91%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:10:0":{"t":1,"r":103.24,"e":1.86,"d":1.85,"u":0.64,"g":0.95,"m":"comparison_table","title":"133. Fever of Unknown Origin (p. 850)","rs":"Tier p1_high (urgency 0.64): importance 1.86/3, difficulty 1.85/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:10:1":{"t":1,"r":109.19,"e":2.44,"d":1.77,"u":0.67,"g":0.95,"m":"flowchart_drill","title":"134. Dengue Fever (p. 860)","rs":"Tier p1_high (urgency 0.67): importance 2.44/3, difficulty 1.77/3, high-yield 95%, gap risk 95% -> Flowchart Drill.","sc":"chapter"},"topic:10:2":{"t":1,"r":100.51,"e":1.81,"d":1.62,"u":0.59,"g":0.91,"m":"comparison_table","title":"135. Nipah, Zika and Monkeypox (p. 866)","rs":"Tier p1_high (urgency 0.59): importance 1.81/3, difficulty 1.62/3, high-yield 96%, gap risk 91% -> Comparison Table.","sc":"chapter"},"topic:10:3":{"t":1,"r":109.63,"e":2.4,"d":1.88,"u":0.66,"g":0.93,"m":"active_recall_mcqs","title":"136. Pneumocystis Jiroveci (p. 871)","rs":"Tier p1_high (urgency 0.66): importance 2.40/3, difficulty 1.88/3, high-yield 97%, gap risk 93% -> Active Recall MCQs.","sc":"chapter"},"topic:10:4":{"t":0,"r":135.91,"e":2.35,"d":2.11,"u":0.72,"g":0.96,"m":"comparison_table","title":"137. Aspergillosis (p. 875)","rs":"Tier p0_urgent (urgency 0.72): importance 2.35/3, difficulty 2.11/3, high-yield 98%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:10:5":{"t":0,"r":137.17,"e":2.64,"d":1.84,"u":0.77,"g":0.94,"m":"active_recall_mcqs","title":"138. AIDS (p. 879)","rs":"Tier p0_urgent (urgency 0.77): importance 2.64/3, difficulty 1.84/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:10:6":{"t":1,"r":106.6,"e":2.3,"d":1.66,"u":0.64,"g":0.92,"m":"flowchart_drill","title":"139. SARS COV-2/COVID-19 (p. 891)","rs":"Tier p1_high (urgency 0.64): importance 2.30/3, difficulty 1.66/3, high-yield 96%, gap risk 92% -> Flowchart Drill.","sc":"chapter"}},"secMap":{"tts_cardiology_heart_sounds_part_1":["topic:0:0",1,"chapter"],"tts_cardiology_heart_sounds_part_2":["topic:0:1",1,"chapter"],"tts_cardiology_heart_sounds_part_3":["topic:0:2",1,"chapter"],"tts_cardiology_mitral_valve_prolapse":["topic:0:3",1,"chapter"],"tts_cardiology_mitral_regurgitation":["topic:0:4",1,"chapter"],"tts_cardiology_aortic_stenosis":["topic:0:5",1,"chapter"],"tts_cardiology_aortic_regurgitation":["topic:0:6",1,"chapter"],"tts_cardiology_tricuspid_stenosis":["topic:0:7",1,"chapter"],"tts_cardiology_tricuspid_regurgitation_pulmonic_stenosis_and_pulmonic_regurgitation":["topic:0:8",1,"chapter"],"tts_cardiology_murmurs":["topic:0:9",1,"chapter"],"tts_cardiology_takotsubo_cardiomyopathies_and_brugada_syndrome":["topic:0:10",1,"chapter"],"tts_cardiology_ecg_and_arrhythmias":["topic:0:11",1,"chapter"],"tts_cardiology_ecg_changes_in_hypokalemia_hyperkalemia":["topic:0:12",1,"chapter"],"tts_cardiology_ischemic_heart_disease_part_1":["topic:0:13",1,"chapter"],"tts_cardiology_ischemic_heart_disease_part_2":["topic:0:14",1,"chapter"],"tts_cardiology_symptomatic_bradycardia_with_a_pulse":["topic:0:15",1,"chapter"],"tts_cardiology_congenital_heart_disease":["topic:0:16",1,"chapter"],"tts_cardiology_metabolic_syndrome_x_and_syndrome_z":["topic:0:17",1,"chapter"],"tts_cardiology_hypertension":["topic:0:18",1,"chapter"],"tts_cardiology_diseases_of_pericardium":["topic:0:19",1,"chapter"],"tts_cardiology_congestive_heart_failure":["topic:0:20",1,"chapter"],"tts_cardiology_bundle_branch_block":["topic:0:21",1,"chapter"],"tts_cardiology_rheumatic_heart_disease":["topic:0:22",1,"chapter"],"tts_cardiology_infective_endocarditis":["topic:0:23",1,"chapter"],"tts_cardiology_cardiomyopathy":["topic:0:24",1,"chapter"],"tts_cardiology_multifocal_atrial_tachycardia":["topic:0:25",1,"chapter"],"tts_cardiology_cardiology_image_based_question":["topic:0:26",1,"chapter"],"tts_emergency_medicine_basic_life_support":["topic:1:0",1,"chapter"],"tts_emergency_medicine_advanced_cardiac_life_support":["topic:1:2",1,"chapter"],"tts_emergency_medicine_mechanical_ventilation":["topic:1:3",1,"chapter"],"tts_emergency_medicine_massive_transfusion_protocol":["topic:1:4",1,"chapter"],"tts_emergency_medicine_ards":["topic:1:5",1,"chapter"],"tts_emergency_medicine_snake_bite":["topic:1:6",1,"chapter"],"tts_emergency_medicine_high_altitude_pulmonary_edema_and_hypothermia":["topic:1:7",1,"chapter"],"tts_endocrinology_diabetes_mellitus_part_1":["topic:2:0",1,"chapter"],"tts_endocrinology_diabetes_mellitus_part_2":["topic:2:1",1,"chapter"],"tts_endocrinology_diabetic_ketoacidosis_and_hyperosmolar_coma":["topic:2:2",1,"chapter"],"tts_endocrinology_diseases_of_adrenal_gland":["topic:2:3",1,"chapter"],"tts_endocrinology_cushing_syndrome":["topic:2:4",1,"chapter"],"tts_endocrinology_diseases_of_thyroid":["topic:2:5",1,"chapter"],"tts_endocrinology_pancreatic_neuroendocrine_tumors":["topic:2:6",1,"chapter"],"tts_endocrinology_disorders_of_parathyroid_gland":["topic:2:7",1,"chapter"],"tts_endocrinology_multiple_endocrine_neoplasia":["topic:2:8",1,"chapter"],"tts_endocrinology_diseases_of_anterior_pituitary":["topic:2:9",1,"chapter"],"tts_nephrology_electrolyte_imbalances":["topic:3:0",1,"chapter"],"tts_nephrology_bartter_syndrome_gitelman_syndrome_liddle_syndrome_and_comparison_with_siadh":["topic:3:1",1,"chapter"],"tts_nephrology_ciliopathies":["topic:3:2",1,"chapter"],"tts_nephrology_polycystic_kidney_disease":["topic:3:3",1,"chapter"],"tts_nephrology_thrombotic_thrombocytopenic_purpura":["topic:3:4",1,"chapter"],"tts_nephrology_kidney_urine_analysis":["topic:3:5",1,"chapter"],"tts_nephrology_acute_kidney_injury":["topic:3:6",1,"chapter"],"tts_nephrology_chronic_kidney_disease":["topic:3:7",1,"chapter"],"tts_nephrology_kidney_stone":["topic:3:8",1,"chapter"],"tts_nephrology_renal_tubular_acidosis":["topic:3:9",1,"chapter"],"tts_nephrology_nephrotic_and_nephritic_syndrome":["topic:3:10",1,"chapter"],"tts_nephrology_renal_artery_stenosis":["topic:3:11",1,"chapter"],"tts_gastrointestinal_system_gi_bleeding":["topic:4:0",1,"chapter"],"tts_gastrointestinal_system_peptic_ulcer_disease":["topic:4:1",1,"chapter"],"tts_gastrointestinal_system_zollinger_ellison_syndrome":["topic:4:2",1,"chapter"],"tts_gastrointestinal_system_malabsorption_syndrome":["topic:4:3",1,"chapter"],"tts_gastrointestinal_system_inflammatory_bowel_disease":["topic:4:4",1,"chapter"],"tts_gastrointestinal_system_irritable_bowel_syndrome":["topic:4:5",1,"chapter"],"tts_hematology_chronic_lymphocytic_leukemia":["topic:5:0",1,"chapter"],"tts_hematology_chronic_myeloid_leukemia":["topic:5:1",1,"chapter"],"tts_hematology_acute_myeloid_leukemia":["topic:5:2",1,"chapter"],"tts_hematology_acute_lymphoblastic_leukemia":["topic:5:3",1,"chapter"],"tts_hematology_multiple_myeloma":["topic:5:4",1,"chapter"],"tts_hematology_blood_components":["topic:5:5",1,"chapter"],"tts_hematology_complications_of_blood_transfusion":["topic:5:6",1,"chapter"],"tts_hematology_hodgkins_and_non_hodgkins_lymphoma":["topic:5:7",1,"chapter"],"tts_hematology_thalassemia":["topic:5:8",1,"chapter"],"tts_hematology_sickle_cell_disease_g_6pd_deficiency_and_other_hemolytic_anemias":["topic:5:9",1,"chapter"],"tts_hematology_sideroblastic_anemia":["topic:5:10",1,"chapter"],"tts_hematology_platelet_disorders":["topic:5:11",1,"chapter"],"tts_neurology_stroke":["topic:6:0",1,"chapter"],"tts_neurology_headache_and_migraine":["topic:6:1",1,"chapter"],"tts_neurology_epilepsy_and_eeg":["topic:6:2",1,"chapter"],"tts_neurology_raised_icp_and_brain_death":["topic:6:3",1,"chapter"],"tts_neurology_meningitis_part_1":["topic:6:4",1,"chapter"],"tts_neurology_meningitis_part_2":["topic:6:5",1,"chapter"],"tts_neurology_parkinsonism_and_parkinsons_disease":["topic:6:6",1,"chapter"],"tts_neurology_myasthenia_gravis":["topic:6:7",1,"chapter"],"tts_neurology_guillian_barre_syndrome":["topic:6:8",1,"chapter"],"tts_neurology_alzheimer_s_disease":["topic:6:9",1,"chapter"],"tts_neurology_multiple_sclerosis":["topic:6:10",1,"chapter"],"tts_neurology_neuromyelitis_optica_spectrum_disorder":["topic:6:11",1,"chapter"],"tts_neurology_amyotrophic_lateral_sclerosis_and_motor_neuron_disease":["topic:6:12",1,"chapter"],"tts_neurology_syringomelia_and_conus_medullaris_syndrome":["topic:6:13",1,"chapter"],"tts_neurology_channelopathies":["topic:6:14",1,"chapter"],"tts_neurology_subarachnoid_hemorrhage":["topic:6:15",1,"chapter"],"tts_neurology_transient_ischemic_attack_and_stroke_interventions":["topic:6:16",1,"chapter"],"tts_neurology_neurocysticercosis_and_brain_tumors":["topic:6:17",1,"chapter"],"tts_neurology_intracranial_hemorrhage":["topic:6:18",1,"chapter"],"tts_rheumatology_systemic_lupus_erythematosus":["topic:7:0",1,"chapter"],"tts_rheumatology_rheumatoid_arthritis":["topic:7:1",1,"chapter"],"tts_rheumatology_crystal_arthropathy":["topic:7:2",1,"chapter"],"tts_rheumatology_vasculitis":["topic:7:3",1,"chapter"],"tts_rheumatology_scleroderma_sjogren_syndrome":["topic:7:4",1,"chapter"],"tts_rheumatology_sarcoidosis":["topic:7:5",1,"chapter"],"tts_rheumatology_igg4_related_disease":["topic:7:6",1,"chapter"],"tts_rheumatology_axial_spondyloarthritis":["topic:7:7",1,"chapter"],"tts_hepatobiliary_system_hepatitis_b":["topic:8:0",1,"chapter"],"tts_hepatobiliary_system_hepatitis_c_d_and_fulminant_hepatic_failure":["topic:8:1",1,"chapter"],"tts_hepatobiliary_system_hepatorenal_syndrome_and_hepatopulmonary_syndrome":["topic:8:2",1,"chapter"],"tts_hepatobiliary_system_autoimmune_hepatitis":["topic:8:3",1,"chapter"],"tts_hepatobiliary_system_cirrhosis_and_its_complications":["topic:8:4",1,"chapter"],"tts_hepatobiliary_system_pbc_and_psc":["topic:8:5",1,"chapter"],"tts_hepatobiliary_system_wilson_disease_and_hemochromatosis":["topic:8:6",1,"chapter"],"tts_hepatobiliary_system_alcoholic_hepatitis":["topic:8:7",1,"chapter"],"tts_hepatobiliary_system_hereditary_hyperbilirubinemia":["topic:8:8",1,"chapter"],"tts_hepatobiliary_system_paracetamol_and_iron_toxicity":["topic:8:9",1,"chapter"],"tts_hepatobiliary_system_budd_chiari_syndrome":["topic:8:10",1,"chapter"],"tts_pulmonology_cystic_fibrosis":["topic:9:0",1,"chapter"],"tts_pulmonology_obstructive_sleep_apnea":["topic:9:1",1,"chapter"],"tts_pulmonology_pulmonary_thromboembolism":["topic:9:2",1,"chapter"],"tts_pulmonology_fat_embolism_syndrome":["topic:9:3",1,"chapter"],"tts_pulmonology_bronchiectasis":["topic:9:4",1,"chapter"],"tts_pulmonology_pneumonia":["topic:9:5",1,"chapter"],"tts_pulmonology_bronchial_asthma":["topic:9:6",1,"chapter"],"tts_pulmonology_copd":["topic:9:7",1,"chapter"],"tts_pulmonology_respiratory_failure":["topic:9:8",1,"chapter"],"tts_pulmonology_tuberculosis":["topic:9:9",1,"chapter"],"tts_pulmonology_interstitial_lung_disease":["topic:9:10",1,"chapter"],"tts_pulmonology_pulmonary_alveolar_proteinosis":["topic:9:11",1,"chapter"],"tts_pulmonology_pleural_effusion":["topic:9:12",1,"chapter"],"tts_pulmonology_pneumothorax":["topic:9:13",1,"chapter"],"tts_pulmonology_flow_volume_curve_spirometry_and_dlco":["topic:9:14",1,"chapter"],"tts_pulmonology_abg_analysis_simplified_part_1":["topic:9:15",1,"chapter"],"tts_pulmonology_abg_analysis_simplified_part_2":["topic:9:16",1,"chapter"],"tts_pulmonology_abg_analysis_simplified_part_3":["topic:9:17",1,"chapter"],"tts_infections_fever_of_unknown_origin":["topic:10:0",1,"chapter"],"tts_infections_dengue_fever":["topic:10:1",1,"chapter"],"tts_infections_nipah_zika_and_monkeypox":["topic:10:2",1,"chapter"],"tts_infections_pneumocystis_jiroveci":["topic:10:3",1,"chapter"],"tts_infections_aspergillosis":["topic:10:4",1,"chapter"],"tts_infections_aids":["topic:10:5",1,"chapter"],"tts_infections_sars_cov_2_covid_19":["topic:10:6",1,"chapter"]},"qMap":{}};
+ const D2_TIER=[
+  {key:'p0_urgent',label:'P0 Urgent',cls:'d2-p0'},
+  {key:'p1_high',label:'P1 High',cls:'d2-p1'},
+  {key:'p2_standard',label:'P2 Standard',cls:'d2-p2'},
+  {key:'p3_maintenance',label:'P3 Maintenance',cls:'d2-p3'}
+ ];
+ const D2_MODE={
+  active_recall_mcqs:'Active Recall MCQs',
+  comparison_table:'Comparison Table',
+  flowchart_drill:'Flowchart Drill',
+  quick_flashcard_skim:'Quick Flashcard Skim'
+ };
+ let d2BannerCollapsed=false;
+ let d2TierFilterValue='';
+ let d2SortValue='';
+ let gridSyncing=false;
+
+ // Apply open-count transparency & color depth + Decision 2 badges/sorting to dashboard topic cards
+ if(D2&&D2.enabled){
+  const d2Css=document.createElement('style');
+  d2Css.textContent=`
+   .d2-banner{border:1px solid #263042;background:linear-gradient(180deg,#090d14,#060606);border-radius:12px;padding:12px 14px;margin:10px 0 14px}
+   .d2-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+   .d2-title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+   .d2-head h3{margin:0;font-size:.96rem;color:#fff}
+   .d2-sub{font-size:.76rem;color:#93c5fd}
+   .d2-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+   .d2-chip{border:1px solid #2d3748;background:#0f172a;color:#cbd5e1;border-radius:999px;padding:3px 10px;font-size:.75rem;cursor:pointer}
+   .d2-chip:hover{background:#1e293b}
+   .d2-chip.active{border-color:#3b82f6;background:#1e3a5f;color:#fff}
+   .d2-rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+   .d2-rec-card{border:1px solid #273244;background:#0c111a;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+   .d2-rec-card:hover{border-color:#3b82f6;background:#111927}
+   .d2-rec-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+   .d2-rec-title{font-weight:650;font-size:.84rem;color:#f4f4f5}
+   .d2-rec-meta{font-size:.73rem;color:#94a3b8;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+   .d2-badge{font-size:.69rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+   .d2-p0{background:rgba(153,27,27,.45);border-color:#ef4444;color:#fecaca}
+   .d2-p1{background:rgba(146,64,14,.42);border-color:#f59e0b;color:#fde68a}
+   .d2-p2{background:rgba(30,58,138,.42);border-color:#3b82f6;color:#bfdbfe}
+   .d2-p3{background:rgba(39,39,42,.65);border-color:#52525b;color:#d4d4d8}
+   .d2-mode{font-size:.69rem;font-weight:600;padding:2px 7px;border-radius:6px;background:#111827;border:1px solid #334155;color:#cbd5e1;white-space:nowrap}
+   .d2-card-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:2px 0 1px}
+   .d2-card-note{font-size:.74rem;color:#94a3b8;line-height:1.35}
+   .d2-study-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 12px;padding:7px 11px;border-radius:9px;border:1px solid #222938;background:#0a0f17;font-size:.78rem;color:#cbd5e1}
+   .d2-study-metrics{font-size:.74rem;color:#94a3b8;margin-left:auto}
+  `;
+  document.head.appendChild(d2Css);
+ }
+
+ function d2SecInfo(secId){
+  if(!D2||!D2.enabled||!D2.secMap[secId])return null;
+  const entry=D2.secMap[secId];
+  const ch=D2.chapters[entry[0]];
+  if(!ch)return null;
+  return {key:entry[0],ch,nChaps:entry[1],scope:entry[2]};
+ }
+ function d2QuestionInfo(qId,secId){
+  if(!D2||!D2.enabled)return null;
+  if(qId&&D2.qMap&&D2.qMap[qId]){
+   const ch=D2.chapters[D2.qMap[qId]];
+   if(ch)return {ch,nChaps:1,scope:'question'};
+  }
+  return d2SecInfo(secId);
+ }
+ function makeD2BadgeEl(ch){
+  const t=D2_TIER[ch.t]||D2_TIER[2];
+  const sp=document.createElement('span');
+  sp.className='d2-badge '+t.cls;
+  sp.textContent=`${t.label} · ${Number(ch.r||0).toFixed(1)}`;
+  sp.title=ch.rs||'';
+  return sp;
+ }
+ function makeD2ModeEl(ch){
+  const sp=document.createElement('span');
+  sp.className='d2-mode';
+  sp.textContent=D2_MODE[ch.m]||ch.m||'Active Recall MCQs';
+  return sp;
+ }
+
+ const dashToolbar=document.querySelector('#dashboard .toolbar');
+ if(D2&&D2.enabled&&dashToolbar){
+  const banner=document.createElement('div');
+  banner.id='d2-dash-banner';
+  banner.className='d2-banner';
+  banner.innerHTML=`
+   <div class="d2-head">
+    <div class="d2-title-wrap">
+     <h3>Gemini Decision 2 — Priority Triage &amp; Recommended Next Study</h3>
+     <span id="d2-banner-meta" class="d2-sub"></span>
+    </div>
+    <button id="d2-toggle-rec" type="button" class="action" style="padding:4px 11px;font-size:.78rem">Hide recommendations</button>
+   </div>
+   <div id="d2-chip-bar" class="d2-chips"></div>
+   <div id="d2-rec-grid" class="d2-rec-grid"></div>
+  `;
+  dashToolbar.parentNode.insertBefore(banner,dashToolbar);
+
+  const tierSel=document.createElement('select');
+  tierSel.id='d2-tier-filter';
+  tierSel.innerHTML=`
+   <option value="">All Decision 2 tiers</option>
+   <option value="p0_urgent">P0 Urgent</option>
+   <option value="p1_high">P1 High</option>
+   <option value="p2_standard">P2 Standard</option>
+   <option value="p3_maintenance">P3 Maintenance</option>
+  `;
+  const sortSel=document.createElement('select');
+  sortSel.id='d2-sort';
+  sortSel.innerHTML=`
+   <option value="">Sort: Default topic order</option>
+   <option value="rank">Sort: Decision 2 Rank</option>
+   <option value="next">Sort: Next Study (Urgent + Unattempted)</option>
+  `;
+  dashToolbar.append(tierSel,sortSel);
+
+  tierSel.addEventListener('change',()=>{d2TierFilterValue=tierSel.value;renderD2Banner();styleCards();});
+  sortSel.addEventListener('change',()=>{d2SortValue=sortSel.value;styleCards();});
+  document.getElementById('d2-toggle-rec').addEventListener('click',()=>{
+   d2BannerCollapsed=!d2BannerCollapsed;
+   document.getElementById('d2-toggle-rec').textContent=d2BannerCollapsed?'Show recommendations':'Hide recommendations';
+   renderD2Banner();
+  });
+ }
+
+ function renderD2Banner(){
+  const metaEl=document.getElementById('d2-banner-meta');
+  const chipBar=document.getElementById('d2-chip-bar');
+  const recGrid=document.getElementById('d2-rec-grid');
+  if(!D2||!D2.enabled||!metaEl||!chipBar||!recGrid)return;
+  const counts=(D2.meta&&D2.meta.tier_counts)||{};
+  metaEl.textContent=`${D2.meta.scored_secs} topics triaged · ${D2.model} (0 output tokens)`;
+
+  chipBar.replaceChildren();
+  const mkChip=(label,val)=>{
+   const b=document.createElement('button');
+   b.type='button';
+   b.className='d2-chip'+(d2TierFilterValue===val?' active':'');
+   b.textContent=label;
+   b.addEventListener('click',()=>{
+    d2TierFilterValue=val;
+    const sel=document.getElementById('d2-tier-filter');
+    if(sel)sel.value=val;
+    renderD2Banner();
+    styleCards();
+   });
+   return b;
+  };
+  chipBar.append(
+   mkChip('All Tiers',''),
+   mkChip(`P0 Urgent (${counts.p0_urgent||0})`,'p0_urgent'),
+   mkChip(`P1 High (${counts.p1_high||0})`,'p1_high'),
+   mkChip(`P2 Standard (${counts.p2_standard||0})`,'p2_standard'),
+   mkChip(`P3 Maintenance (${counts.p3_maintenance||0})`,'p3_maintenance')
+  );
+
+  recGrid.classList.toggle('hidden',d2BannerCollapsed);
+  if(d2BannerCollapsed)return;
+
+  const secs=(typeof DATA!=='undefined'&&DATA.sections)?DATA.sections:[];
+  const scored=[];
+  for(let idx=0;idx<secs.length;idx++){
+   const sec=secs[idx];
+   const info=d2SecInfo(sec.id);
+   if(!info)continue;
+   const tObj=D2_TIER[info.ch.t]||D2_TIER[2];
+   if(d2TierFilterValue&&tObj.key!==d2TierFilterValue)continue;
+   const st=typeof topicStats==='function'?topicStats(sec):{total:sec.questions.length,done:0};
+   if(!st.total)continue;
+   const remFrac=(st.total-st.done)/st.total;
+   const score=Number(info.ch.r||0)+(st.done<st.total?40*remFrac:-60);
+   scored.push({sec,info,st,score,idx});
+  }
+  scored.sort((a,b)=>b.score-a.score||Number(b.info.ch.r)-Number(a.info.ch.r)||a.idx-b.idx);
+  recGrid.replaceChildren();
+  const top=scored.slice(0,4);
+  if(!top.length){
+   const emp=document.createElement('div');
+   emp.className='d2-sub';
+   emp.textContent='No topics match this Decision 2 tier.';
+   recGrid.appendChild(emp);
+   return;
+  }
+  for(const item of top){
+   const btn=document.createElement('button');
+   btn.type='button';
+   btn.className='d2-rec-card';
+   btn.title=item.info.ch.rs||'';
+   btn.addEventListener('click',()=>{
+    bump('topic',item.sec.id);
+    if(typeof openTopic==='function')openTopic(item.sec.id);
+   });
+   const topRow=document.createElement('div');topRow.className='d2-rec-top';
+   const tEl=document.createElement('span');tEl.className='d2-rec-title';tEl.textContent=item.sec.title;
+   topRow.append(tEl,makeD2BadgeEl(item.info.ch));
+   const metaRow=document.createElement('div');metaRow.className='d2-rec-meta';
+   const sEl=document.createElement('span');sEl.textContent=`${item.sec.system} · ${item.st.done}/${item.st.total} done`;
+   metaRow.append(sEl,makeD2ModeEl(item.info.ch));
+   const note=document.createElement('div');note.className='d2-card-note';
+   note.textContent=item.info.scope==='chapter'?`Ch: ${item.info.ch.title}`:(item.info.scope==='questions'?`Top of ${item.info.nChaps} chapters: ${item.info.ch.title}`:item.info.ch.title);
+   btn.append(topRow,metaRow,note);
+   recGrid.appendChild(btn);
+  }
+ }
+
+ const secOrigOrder=new Map();
+ if(typeof DATA!=='undefined'&&DATA.sections){
+  DATA.sections.forEach((s,i)=>secOrigOrder.set(s.title,i));
+ }
+
+ let gridObs=null;
  function styleCards(){
-  if(!grid)return;
-  const t=loadT(),th=loadTh();
-  for(const card of grid.querySelectorAll('.topic-card')){
-   const title=card.querySelector('h3')?.textContent||'';
-   const sec=(DATA.sections||[]).find(s=>s.title===title);
-   if(!sec)continue;
-   const count=Number(t.topics[FILE+'#topic='+sec.id]||0);
-   if(count<=0){
-    card.style.opacity=(th.op0/100).toFixed(2);
-    card.style.background='#080808';
-    card.style.borderColor='#292929';
-    card.style.boxShadow='none';
-   }else if(count===1){
-    card.style.opacity='0.93';
-    card.style.background=hexRgba(th.c1,th.a1);
-    card.style.borderColor=hexRgba(th.c1,Math.min(100,th.a1+45));
-    card.style.boxShadow='none';
-   }else if(count===2){
-    card.style.opacity='1';
-    card.style.background=hexRgba(th.c2,th.a2);
-    card.style.borderColor=hexRgba(th.c2,Math.min(100,th.a2+45));
-    card.style.boxShadow=`0 0 0 1px ${hexRgba(th.c2,35)}`;
+  if(!grid||gridSyncing)return;
+  gridSyncing=true;
+  if(gridObs)gridObs.disconnect();
+  try{
+   const t=loadT(),th=loadTh();
+   const cards=Array.from(grid.querySelectorAll('.topic-card'));
+   const oldEmpty=grid.querySelector('.d2-empty-msg');
+   if(oldEmpty)oldEmpty.remove();
+   let visibleCount=0;
+   const cardMeta=[];
+   for(const card of cards){
+    const title=card.querySelector('h3')?.textContent||'';
+    const sec=(DATA.sections||[]).find(s=>s.title===title);
+    if(!sec)continue;
+    const count=Number(t.topics[FILE+'#topic='+sec.id]||0);
+    if(count<=0){
+     card.style.opacity=(th.op0/100).toFixed(2);
+     card.style.background='#080808';
+     card.style.borderColor='#292929';
+     card.style.boxShadow='none';
+    }else if(count===1){
+     card.style.opacity='0.93';
+     card.style.background=hexRgba(th.c1,th.a1);
+     card.style.borderColor=hexRgba(th.c1,Math.min(100,th.a1+45));
+     card.style.boxShadow='none';
+    }else if(count===2){
+     card.style.opacity='1';
+     card.style.background=hexRgba(th.c2,th.a2);
+     card.style.borderColor=hexRgba(th.c2,Math.min(100,th.a2+45));
+     card.style.boxShadow=`0 0 0 1px ${hexRgba(th.c2,35)}`;
+    }else{
+     card.style.opacity='1';
+     card.style.background=`linear-gradient(135deg, ${hexRgba(th.c3a,th.a3)}, ${hexRgba(th.c3b,th.a3)})`;
+     card.style.borderColor=hexRgba(th.c3b,95);
+     card.style.boxShadow=`0 4px 14px ${hexRgba(th.c3a,35)}`;
+    }
+    let badge=card.querySelector('.open-count-pill');
+    if(!badge){
+     badge=document.createElement('span');
+     badge.className='open-count-pill';
+     badge.style.cssText='font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.4);color:#fff';
+     const bottom=card.querySelector('.card-bottom');
+     if(bottom)bottom.insertBefore(badge,bottom.lastElementChild);
+    }
+    badge.textContent=`Opened ×${count}`;
+
+    const info=d2SecInfo(sec.id);
+    if(info&&!card.querySelector('.d2-card-row')){
+     const row=document.createElement('div');
+     row.className='d2-card-row';
+     row.append(makeD2BadgeEl(info.ch),makeD2ModeEl(info.ch));
+     const note=document.createElement('div');
+     note.className='d2-card-note';
+     note.title=info.ch.rs||'';
+     note.textContent=info.scope==='chapter'?info.ch.title:(info.scope==='questions'?`Top across ${info.nChaps} chapters: ${info.ch.title}`:info.ch.title);
+     const metaEl=card.querySelector('.topic-meta');
+     if(metaEl){
+      metaEl.parentNode.insertBefore(row,metaEl);
+      metaEl.parentNode.insertBefore(note,metaEl);
+     }
+    }
+    const tierKey=info?(D2_TIER[info.ch.t]||D2_TIER[2]).key:'';
+    const matchTier=!d2TierFilterValue||tierKey===d2TierFilterValue;
+    card.classList.toggle('hidden',!matchTier);
+    if(matchTier)visibleCount++;
+
+    const st=typeof topicStats==='function'?topicStats(sec):{total:sec.questions.length,done:0};
+    const remFrac=st.total?(st.total-st.done)/st.total:0;
+    const rank=info?Number(info.ch.r||0):-1;
+    const nextScore=info?(rank+(st.done<st.total?40*remFrac:-60)):-1;
+    cardMeta.push({card,rank,nextScore,orig:secOrigOrder.get(sec.title)??0});
+   }
+
+   if(d2SortValue==='rank'){
+    cardMeta.sort((a,b)=>b.rank-a.rank||a.orig-b.orig);
+   }else if(d2SortValue==='next'){
+    cardMeta.sort((a,b)=>b.nextScore-a.nextScore||b.rank-a.rank||a.orig-b.orig);
    }else{
-    card.style.opacity='1';
-    card.style.background=`linear-gradient(135deg, ${hexRgba(th.c3a,th.a3)}, ${hexRgba(th.c3b,th.a3)})`;
-    card.style.borderColor=hexRgba(th.c3b,95);
-    card.style.boxShadow=`0 4px 14px ${hexRgba(th.c3a,35)}`;
+    cardMeta.sort((a,b)=>a.orig-b.orig);
    }
-   let badge=card.querySelector('.open-count-pill');
-   if(!badge){
-    badge=document.createElement('span');
-    badge.className='open-count-pill';
-    badge.style.cssText='font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.4);color:#fff';
-    const bottom=card.querySelector('.card-bottom');
-    if(bottom)bottom.insertBefore(badge,bottom.lastElementChild);
+   if(cardMeta.some((it,i)=>it.card!==cards[i])){
+    for(const it of cardMeta)grid.appendChild(it.card);
    }
-   badge.textContent=`Opened ×${count}`;
+
+   if(cards.length>0&&visibleCount===0&&d2TierFilterValue){
+    const p=document.createElement('p');
+    p.className='empty d2-empty-msg';
+    p.textContent='No topics match the selected Decision 2 tier.';
+    grid.appendChild(p);
+   }
+   renderD2Banner();
+  }finally{
+   gridSyncing=false;
+   if(grid&&gridObs)gridObs.observe(grid,{childList:true});
   }
  }
  if(grid){
-  new MutationObserver(styleCards).observe(grid,{childList:true});
+  gridObs=new MutationObserver(styleCards);
+  gridObs.observe(grid,{childList:true});
   styleCards();
+ }
+
+ function syncStudyD2Bar(){
+  if(!D2||!D2.enabled||typeof active==='undefined'||!active||typeof currentQuestion!=='function')return;
+  const subEl=document.getElementById('topic-subtitle');
+  if(!subEl)return;
+  let bar=document.getElementById('d2-study-bar');
+  if(!bar){
+   bar=document.createElement('div');
+   bar.id='d2-study-bar';
+   bar.className='d2-study-bar';
+   subEl.parentNode.insertBefore(bar,subEl.nextSibling);
+  }
+  const q=currentQuestion();
+  const info=d2QuestionInfo(q?q.id:'',active.id);
+  if(!info){bar.classList.add('hidden');return;}
+  bar.classList.remove('hidden');
+  bar.replaceChildren();
+  bar.append(makeD2BadgeEl(info.ch),makeD2ModeEl(info.ch));
+  const chSpan=document.createElement('span');
+  chSpan.textContent=info.ch.title;
+  chSpan.title=info.ch.rs||'';
+  const metSpan=document.createElement('span');
+  metSpan.className='d2-study-metrics';
+  metSpan.textContent=`Exam ${Number(info.ch.e).toFixed(2)}/3 · Diff ${Number(info.ch.d).toFixed(2)}/3 · Urgency ${Math.round(info.ch.u*100)}% · Gap ${Math.round(info.ch.g*100)}%`;
+  bar.append(chSpan,metSpan);
  }
  // Minimize the top question-number navigator panel when a topic has >20 questions
  const navStyle=document.createElement('style');
@@ -381,6 +676,7 @@ boot();
 
  function enhanceOptions(){
   if(!qCard||typeof active==='undefined'||!active||typeof currentQuestion!=='function')return;
+  syncStudyD2Bar();
   const q=currentQuestion(),s=qstate(q);
   enhanceExplanation(q,s);
   if(typeof syncResetBtn==='function')syncResetBtn();
